@@ -790,6 +790,45 @@
     if (e.isIntersecting){ io.unobserve(e.target); reveal(e.target); }
   }), { threshold: .15 });
   rvEls.forEach(g => { if (!g.dataset.scr) io.observe(g); });
+  /* WHO AM I 오른쪽: 아코디언 — 한 번에 하나만 펼쳐지고, 나머지는 제목만 흐리게 (누르면 열림) */
+  {
+    const about = $('about'), NS = 'http://www.w3.org/2000/svg';
+    const rows = [350, 450, 550, 650].map(d => about.querySelector(`.rv[data-d="${d}"]`)).filter(Boolean);
+    if (rows.length === 4){
+      const TOP = 177, Y0 = [177, 327, 473, 623], EXP = [150, 146, 150, 190], COL = 72;
+      const EZ = 'cubic-bezier(.22,1,.36,1)';
+      const R = rows.map((g, i) => {
+        const kids = [...g.children], [line, title, ...rest] = kids;
+        const acc = document.createElementNS(NS, 'g'), c = document.createElementNS(NS, 'g');
+        g.appendChild(acc); acc.appendChild(line); acc.appendChild(title); rest.forEach(k => c.appendChild(k)); acc.appendChild(c);
+        const hit = document.createElementNS(NS, 'rect');
+        Object.entries({ x:1121, y:Y0[i], width:789, height:COL, fill:'transparent' }).forEach(([k, v]) => hit.setAttribute(k, v));
+        hit.style.cursor = 'pointer'; acc.appendChild(hit);
+        acc.style.transition = `transform .7s ${EZ}`;
+        line.style.transition = title.style.transition = `opacity .5s ${EZ}`;
+        c.style.transition = `opacity .45s ease`;
+        hit.addEventListener('click', () => set(i));
+        return { acc, line, title, c, hit };
+      });
+      let open = -1;
+      function set(n){
+        if (n === open) return; open = n;
+        let y = TOP;
+        R.forEach((r, i) => {
+          const on = i === n, h = on ? EXP[i] : COL;
+          r.acc.style.transform = `translateY(${y - Y0[i]}px)`;
+          r.title.style.opacity = on ? 1 : .38;
+          r.line.style.opacity = on ? 1 : .22;
+          r.c.style.opacity = on ? 1 : 0;
+          r.c.style.transitionDelay = on ? '.18s' : '0s';
+          r.c.style.pointerEvents = on ? '' : 'none';
+          r.hit.setAttribute('height', on ? h : COL);
+          y += h;
+        });
+      }
+      set(0);
+    }
+  }
   // 예비: 일부 브라우저(사파리)에서 IntersectionObserver가 SVG 그룹을 놓치는 경우 → 스크롤 위치로도 확인
   {
     const left = new Set(rvEls.filter(g => !g.dataset.scr));
