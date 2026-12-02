@@ -186,13 +186,13 @@
 <div class="hero">
 <svg id="hdr" viewBox="0 0 1920 110" xmlns="http://www.w3.org/2000/svg" aria-label="메뉴"></svg>
 <svg id="main" class="layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-  <rect id="lightBg" x="0" y="-4000" width="9920" height="9080" fill="#FFFFFF"/>
+  <rect id="lightBg" x="0" y="-4000" width="9920" height="9080" fill="#F4F4F4"/>
   <defs id="mdefs"></defs>
   <g style="color:#949494"><g id="crosses" stroke="currentColor" stroke-width="2"></g></g>
   <g style="color:#000"><g id="mcontent" fill="currentColor"></g></g>
   <!-- 빨간 면: 왼쪽 끝 ~ 핸들까지. 그 안에서는 화면 전체가 흰색으로 다시 그려짐 -->
   <g id="redLayer" clip-path="url(#redClip)">
-    <rect x="-4000" y="-4000" width="9920" height="9080" fill="#F4F4F4"/>
+    <rect x="-4000" y="-4000" width="9920" height="9080" fill="#E5E5E5"/>
     <g id="crossesW" style="color:#949494"></g>
     <g id="mcontentW" style="color:#000"></g>
   </g>
@@ -506,7 +506,7 @@
   const redClipR = el('rect', {x:-4000, y:-4000, width:4000, height:9080}, el('clipPath', {id:'redClip'}, md));
   // 라벨이 DAY 1 위로 지나갈 때 겹치지 않도록, 경계 오른쪽의 DAY 줄만 배경으로 덮음
   const lightBg = $('lightBg');
-  const cover = el('rect', {x:H.x1, y:H.bandY0, width:2000, height:H.bandY1 - H.bandY0, fill:'#FFFFFF'});
+  const cover = el('rect', {x:H.x1, y:H.bandY0, width:2000, height:H.bandY1 - H.bandY0, fill:'#F4F4F4'});
   mc.insertBefore(cover, d2Outer[0]);
   const labelG = el('g', {});
   mc.insertBefore(labelG, d2Outer[0]);
