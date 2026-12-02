@@ -397,10 +397,12 @@
       if (!b.width && !b.height) return;
       const x0 = b.x, x1 = b.x + b.width;
       if (c.classList.contains('card')){
-        const t = c.querySelector('.thumb'), tb = t.getBBox(), k = Math.round((tb.x - 60) / 153.3333), s = 755 / tb.width, nx = 40 + 155 * k;
+        const t = c.querySelector('.thumb'), m = /translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(t.getAttribute('transform') || '');
+        const tb = { x: m ? +m[1] : +t.getAttribute('x'), y: m ? +m[2] : +t.getAttribute('y'), width: +t.getAttribute('width') }, k = Math.round((tb.x - 60) / 153.3333), s = 755 / tb.width, nx = 40 + 155 * k;
         return wrap(c, `matrix(${s} 0 0 ${s} ${(nx - s * tb.x).toFixed(3)} ${(tb.y - s * tb.y).toFixed(3)})`);
       }
       if (x0 < 70 && x1 > 1850) return wrap(c, `matrix(${SX} 0 0 1 ${(40 - 60 * SX).toFixed(3)} 0)`);   // 가로 전체 선
+      if (svg.id === 'statement' && x0 < 100) return wrap(c, `translate(${(40 - x0).toFixed(3)} 0)`);
       if ((Math.abs(x1 - 1861) < 6 || svg.id === 'statement') && x0 > 200) return wrap(c, 'translate(20 0)');   // 오른쪽 끝 정렬 (STATEMENT 문장은 한 덩어리로 같이)                       // 오른쪽 끝 정렬
       wrap(c, `translate(${(NX(x0) - x0).toFixed(3)} 0)`);
     });
