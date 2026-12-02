@@ -1555,7 +1555,7 @@
     const NS = 'http://www.w3.org/2000/svg', X0 = 60, Y0 = 33300, W = 900, H = 200, BLUE = '#2089F9', R = 10;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', `${X0} ${Y0} ${W} ${H}`);
-    Object.assign(svg.style, { position:'absolute', left:`${X0 / 1920 * 100}%`, top:`${Y0 / BOND_H * 100}%`, width:`${W / 1920 * 100}%`, height:`${H / BOND_H * 100}%`, pointerEvents:'none', zIndex:2, overflow:'visible' });
+    Object.assign(svg.style, { position:'absolute', left:`${X0 / 1920 * 100}%`, top:`${Y0 / BOND_H * 100}%`, width:`${W / 1920 * 100}%`, height:`${H / BOND_H * 100}%`, pointerEvents:'none', zIndex:2, overflow:'visible', visibility:'hidden' });   // 점 위치가 잡히기 전(0,0)엔 숨김 — 페이지 맨 위 왼쪽에 파란 점이 보이던 문제
     const C = [[201, 33405], [506, 33416], [813, 33414]];
     C.forEach(([x, y]) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x - 70); r.setAttribute('y', y - 62); r.setAttribute('width', 140); r.setAttribute('height', 110); r.setAttribute('fill', '#fff'); svg.appendChild(r); });
     const dot = () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', R); c.setAttribute('fill', BLUE); svg.appendChild(c); return c; };
@@ -1567,6 +1567,7 @@
     const frame = n => {
       raf = 0;
       if (wrapBond.hidden) return;
+      svg.style.visibility = '';
       // 1) 인증이 필요합니다: 4개가 돌면서 한 점으로 모였다가 다시 퍼짐
       { const T = 2500, p = (n % T) / T, k = ease(p < .5 ? p * 2 : 2 - p * 2), rad = 37 * (1 - k), ang = Math.PI * 2 * ease(p) - Math.PI / 2;   // 영상 기준 한 바퀴 2.5초
         A.forEach((c, i) => { const a = ang + i * Math.PI / 2; set(c, C[0][0] + Math.cos(a) * rad, C[0][1] + Math.sin(a) * rad, R + 2 * k); }); }
