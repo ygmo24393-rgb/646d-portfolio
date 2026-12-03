@@ -27,7 +27,7 @@
   .gap20{width:100%;aspect-ratio:1920/60;background:#080808;margin-top:-2px;position:relative}
   #about{aspect-ratio:1920/1705;background:#080808}
   /* ── 프로젝트 상세 (AMBIT) ── */
-  #detail{position:fixed;inset:0;z-index:50;background:#151515;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  #detail{position:fixed;inset:0;z-index:50;background:#151515;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
           overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
   #detail.open{opacity:1;visibility:visible;transition:opacity .45s ease}
   /* 진입: 화면 전체가 살짝 크게 있다가 천천히 제자리로, 첫 사진은 배경색에서 은은하게 떠오름 */
@@ -37,6 +37,9 @@
   #detail .veil.on{opacity:1;transition:none}
   #detail .veil:not(.on){opacity:0}
   #detail .dwrap{position:relative}
+  /* 상세 본문 그리드 통일: 예전 시안(마진 60 · 거터 20) → 마진 40 · 거터 20.
+     본문 전체를 1840/1800 배로 넓혀 양옆 여백이 40이 되게 함 (안의 덧그림도 같은 비율로 따라감, 가장자리 21px은 잘림) */
+  #wrapAmbit,#wrapBond,#wrapPy{width:calc(100% * 1840 / 1800);margin-left:calc(-100% * 20 / 1800)}
   /* 상세페이지 공통 푸터: 각 페이지 끝 배경색에 맞춤 */
   .dfoot{position:relative;width:100%;color:#fff;line-height:0}
   .dfoot>svg{display:block;width:100%;height:auto;aspect-ratio:1920/710}
@@ -66,7 +69,7 @@
   #glyphGrid .cell rect{transition:fill .2s ease}
   #glyphGrid .cell:hover rect{fill:#262626}
   /* 상세 페이지 뒤로가기: 왼쪽 상단 'TYPOGRAPHY ESSAY' 바로 아래 */
-  #detailClose{position:fixed;left:calc(60 / 1920 * 100vw);top:calc(134 / 1920 * 100vw);z-index:51;
+  #detailClose{position:fixed;left:calc(40 / 1920 * 100vw);top:calc(134 / 1920 * 100vw);z-index:51;
                display:flex;align-items:center;gap:.45em;padding:0;background:none;border:0;cursor:pointer;
                font:400 max(10px, calc(19 / 1920 * 100vw))/1 "Creato Display",sans-serif;letter-spacing:.01em;color:#fff;
                mix-blend-mode:difference;opacity:0;pointer-events:none;transition:opacity .4s ease .4s}
