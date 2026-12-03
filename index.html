@@ -1351,7 +1351,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=6', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=7', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
@@ -1904,7 +1904,7 @@
   }
   // 자산 대시보드 오른쪽 위 카드: ALL → 현금성 → 고정실물 → 투자성 → 안전·보장 탭이 자동으로 바뀜 (탭에 마우스를 올리면 그 탭으로, 올려둔 동안은 멈춤)
   const DASH = (() => {
-    const X = 975, Y = 29488, W = 885, H = 534;
+    const X = 975, Y = 29488, W = 890.22, H = 534;
     const box = document.createElement('div'); box.className = 'bdClip';
     Object.assign(box.style, { left:`${X / 1920 * 100}%`, top:`${Y / BOND_H * 100}%`, width:`${W / 1920 * 100}%`, height:`${H / BOND_H * 100}%`, borderRadius:`calc(35 / 1920 * 100vw)`, zIndex:2, background:'#0C0C10' });
     const N = 5, TABS = [240, 323, 423, 522, 625];     // 탭 가운데 x (카드 885×534 기준)
@@ -1947,7 +1947,7 @@
   live(DASH.box, () => DASH.start(), () => DASH.stop());
   // 상속도 왼쪽 폰: 선명한 화면으로 교체 + 진행률 바 채워지기 → '이상원님' 카드 눌러 분배 현황 → 뒤로 (반복)
   const INH = (() => {
-    const CX = 60, CY = 31600, CW = 885, CH = 1137;                 // 카드
+    const CX = 60, CY = 31600, CW = 890.2, CH = 1137;                 // 카드
     // 오른쪽 폰과 같은 크기·같은 높이로 맞춤 (좌우 폰 단차 없게)
     const SW = 470, SH = SW * 874.45 / 402.2, SX = 502.5 - SW / 2, SY = 31654.9, k = SW / 402.2 * 56 / 60;
     const P = (x, y, w, h) => `left:${(x - CX) / CW * 100}%;top:${(y - CY) / CH * 100}%;width:${w / CW * 100}%;height:${h / CH * 100}%`;
@@ -1997,7 +1997,7 @@
   live(INH.box, () => INH.start(), () => INH.stop());
   // 상속도 오른쪽 폰: 자산 유형 → 자산 선택 → 비율 입력 → 금액으로 보기(비율만큼 환산) → 연결하기 (가상 사용자가 차례로 진행, 반복)
   const INR = (() => {
-    const CX = 964, CY = 31597, CW = 894, CH = 1137;
+    const CX = 964, CY = 31597, CW = 890.22, CH = 1137;
     const SW = 470, SH = SW * 874.45 / 402.2, SX = 1411 - SW / 2, SY = 31654.9, r = SW / 402.2 * 56;
     const P = (x, y, w, h) => `left:${(x - CX) / CW * 100}%;top:${(y - CY) / CH * 100}%;width:${w / CW * 100}%;height:${h / CH * 100}%`;
     const card = document.createElement('div'); card.className = 'bdClip bdOnb';
@@ -2067,7 +2067,7 @@
   live(INR.box, () => INR.start(), () => INR.stop());
   // 기록함 왼쪽 폰: + 누르면 '남기기 방법' 시트가 올라옴 → 영상으로 남기기 선택 → 시작하기 → 시트 내려감 (반복)
   const REG = (() => {
-    const CX = 60, CY = 35513, CW = 885, CH = 1090;
+    const CX = 60, CY = 35513, CW = 890.2, CH = 1090;
     const SW = 470, SH = SW * 874.45 / 402.2, SX = 502.5 - SW / 2, SY = 35547.3, r = SW / 402.2 * 56;
     const P = (x, y, w, h) => `left:${(x - CX) / CW * 100}%;top:${(y - CY) / CH * 100}%;width:${w / CW * 100}%;height:${h / CH * 100}%`;
     const card = document.createElement('div'); card.className = 'bdClip bdOnb';
@@ -2191,7 +2191,7 @@
   bdVids.forEach(v => live(v.parentElement, () => { if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); }, () => v.pause()));
   // 기록함 카드 캐러셀 (원본 사이트 인터랙션: 4초마다 다음 화면으로, 탭 알약이 따라 이동)
   const REC = (() => {
-    const CX = 975, CY = 35513, CW = 885, CH = 1090, P = 426.22;
+    const CX = 969.78, CY = 35513, CW = 890.22, CH = 1090, P = 426.22;
     const L = (x, y, w, h) => `left:${(x - CX) / CW * 100}%;top:${(y - CY) / CH * 100}%;width:${w / CW * 100}%;height:${h / CH * 100}%`;
     const box = document.createElement('div'); box.className = 'bdRec';
     Object.assign(box.style, { left:`${CX / 1920 * 100}%`, top:`${CY / BOND_H * 100}%`, width:`${CW / 1920 * 100}%`, height:`${CH / BOND_H * 100}%`, borderRadius:`calc(35 / 1920 * 100vw)` });
@@ -2619,9 +2619,9 @@
       Object.assign(img.style, { position:'absolute', left:0, top:0, width:'100%', height:'100%', opacity:0, willChange:'transform, opacity' });
       box.appendChild(img); wrapBond.insertBefore(box, bondVideo); return img;
     };
-    const photo = mk('bond-ux-photo.webp', 213, 14071, 582, 1069, '#fff');
+    const photo = mk('bond-ux-photo.webp', 209.67, 14071, 590.96, 1069, '#fff');
     const CARDS = [['a', 823, 14073, 330, 194], ['b', 823, 14620, 330, 194], ['c', 1280, 14448, 284, 154]].map(([k, x, y, ty, lh]) => ({
-      base: mk(`bond-ux-${k}.webp`, x - 2, y - 2, 431, 522, '#fff'),
+      base: mk(`bond-ux-${k}.webp`, x - 2, y - 2, 439.33, 522, '#fff'),
       line: mk(`bond-ux-${k}l.webp`, x + 40, y + 106, 50, lh),
       term: mk(`bond-ux-${k}t.webp`, x + 22, y + ty - 8, 398, 388 - ty, null, true),
       desc: mk(`bond-ux-${k}d.webp`, x + 40, y + 412, 380, 60),
