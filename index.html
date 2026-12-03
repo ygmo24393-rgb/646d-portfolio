@@ -2804,5 +2804,27 @@
   setTimeout(go, 2500);   // 폰트 로딩이 늦어도 시작
 })();
 </script>
+
+<!-- ═════════════ 임시: 그리드 보기 버튼 (나중에 이 블록만 지우면 됨) ═════════════ -->
+<style>
+  #gridOv{position:fixed;inset:0;z-index:2147483646;pointer-events:none;display:none;
+    padding:0 calc(40 / 1920 * 100vw);grid-template-columns:repeat(12,1fr);column-gap:calc(20 / 1920 * 100vw)}
+  #gridOv.on{display:grid}
+  #gridOv i{background:rgba(255,40,90,.10);border-left:1px solid rgba(255,40,90,.45);border-right:1px solid rgba(255,40,90,.45)}
+  #gridBtn{position:fixed;right:16px;bottom:16px;z-index:2147483647;font:500 11px/1 "Creato Display",system-ui,sans-serif;letter-spacing:.06em;
+    padding:9px 12px;border-radius:999px;border:1px solid rgba(255,40,90,.7);background:rgba(255,255,255,.9);color:#FF285A;cursor:pointer}
+  #gridBtn.on{background:#FF285A;color:#fff}
+</style>
+<div id="gridOv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="gridBtn" type="button" title="그리드 보기 (G)">GRID 40·20</button>
+<script>
+(() => {
+  const ov = document.getElementById('gridOv'), bt = document.getElementById('gridBtn');
+  const set = on => { ov.classList.toggle('on', on); bt.classList.toggle('on', on); try { localStorage.setItem('gridOv', on ? '1' : ''); } catch(e){} };
+  bt.addEventListener('click', () => set(!ov.classList.contains('on')));
+  addEventListener('keydown', e => { if ((e.key === 'g' || e.key === 'G') && !/input|textarea/i.test(e.target.tagName)) set(!ov.classList.contains('on')); });
+  try { if (localStorage.getItem('gridOv')) set(true); } catch(e){}
+})();
+</script>
 </body>
 </html>
