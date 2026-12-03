@@ -1351,7 +1351,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v2.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond.svg', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond.svg', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
