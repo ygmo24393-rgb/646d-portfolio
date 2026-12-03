@@ -1302,7 +1302,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=2', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=4', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
@@ -2470,9 +2470,9 @@
   // 그 아래 제목 → 카드 3장이 왼쪽부터 하나씩 (왼쪽에서 살짝 밀려 들어옴)
   const PAIN2 = RISE([
     ['bond-pp-hd.webp', 60, 5806, 470, 104, 0, 60, true],
-    ['bond-pp-c0.webp', 55, 5994, 588, 728, 250, 24, false, -70],
-    ['bond-pp-c1.webp', 665, 5994, 588, 728, 600, 24, false, -70],
-    ['bond-pp-c2.webp', 1275, 5994, 588, 728, 950, 24, false, -70],
+    ['bond-pp-c0.webp', 55, 5994, 595, 737, 250, 24, false, -70],
+    ['bond-pp-c1.webp', 665, 5994, 595, 737, 600, 24, false, -70],
+    ['bond-pp-c2.webp', 1275, 5994, 595, 737, 950, 24, false, -70],
   ], 5806, 6722);
   // BACKGROUND 통계 카드: 동그라미가 회색에서 하나씩 파랗게 채워지고(72% → 10개 중 7개), 숫자는 아래에서 위로 올라옴
   const STATS = (() => {
@@ -2729,7 +2729,7 @@
 
   // ① PROBLEM 카드 3장: 마우스를 올리면 사진 딤드가 걷힘
   [55, 665, 1275].forEach((x, i) => {
-    const b = mkBox(x, 5994, 588, 728, { zIndex:3, pointerEvents:'auto', borderRadius:'calc(35 / 1920 * 100vw)', overflow:'hidden' });
+    const b = mkBox(x, 5994, 595, 737, { zIndex:3, pointerEvents:'auto', borderRadius:'calc(35 / 1920 * 100vw)', overflow:'hidden' });
     const im = mkImg(b, `bond-pp-h${i}.webp`, { opacity:0, transition:'opacity .5s cubic-bezier(.4,0,.2,1)' });
     b.addEventListener('pointerenter', () => im.style.opacity = 1); b.addEventListener('pointerleave', () => im.style.opacity = 0);
   });
