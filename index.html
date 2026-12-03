@@ -37,6 +37,9 @@
   #detail .veil.on{opacity:1;transition:none}
   #detail .veil:not(.on){opacity:0}
   #detail .dwrap{position:relative}
+  /* 스크롤바가 화면 폭을 먹으면 내용이 살짝 줄어 칸이 어긋나 보임 → 스크롤바 숨김 (스크롤은 그대로) */
+  html,body,#detail{scrollbar-width:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar,#detail::-webkit-scrollbar{display:none}
   /* 상세 본문 그리드 통일: 예전 시안(마진 60 · 거터 20) → 마진 40 · 거터 20.
      본문 전체를 1840/1800 배로 넓혀 양옆 여백이 40이 되게 함 (안의 덧그림도 같은 비율로 따라감, 가장자리 21px은 잘림) */
   #wrapBond,#wrapPy{width:calc(100% * 1840 / 1800);margin-left:calc(-100% * 20 / 1800)}
@@ -1347,7 +1350,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-g.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond.svg', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-g.svg?v=2', bg:'#151515' }, 2: { hash:'bond', src:'bond.svg', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
