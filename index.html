@@ -1360,7 +1360,7 @@
   let pyLoaded = null, pyItems = [];
   function loadPy(){
     if (pyLoaded) return pyLoaded;
-    pyLoaded = fetch('pyeojin-g.svg').then(r => r.text()).then(txt => {
+    pyLoaded = fetch('pyeojin-g2.svg?v=2').then(r => r.text()).then(txt => {
       pySvg.innerHTML = txt;
       const svg = pySvg.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
       if (wrapPy.hidden) window.__pyPending = () => setupPy(svg); else setupPy(svg);
