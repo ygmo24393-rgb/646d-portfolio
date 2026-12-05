@@ -1154,11 +1154,10 @@
       set.active = o;
       set.overlays.forEach(x => {
         const on = x === o;
-        fadeAttr(x.ov, 'opacity', on ? 1 : 0);
         if (x.border) x.border.setAttribute('stroke', on ? '#02D6AC' : '#363636');
         if (x.g) x.g.setAttribute('fill', on ? '#02D6AC' : '#4D4D4D');
       });
-      fadeAttr(set.big, 'opacity', o ? .22 : 1);
+      // 큰 글자 위에 윤곽을 겹쳐 보여주던 효과는 뺌 (요청) — 카드 강조만 남김
     }
     // 처음 화면에 들어오면 Inter → Satoshi 비교를 한 번 자동으로 보여줌
     let comparePlayed = false;
@@ -1368,7 +1367,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=7', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=8', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
@@ -1389,6 +1388,8 @@
       const root = svg.querySelector(':scope > g') || svg;
       // 첫 화면: 다른 두 상세처럼 위 여백(창 위 → 머리글)과 아래 여백(사진 아래 → 창 아래)을 같게 — 사진 영역 높이를 창에 맞춤
       pyHero = [...svg.querySelectorAll('rect')].filter(r => r.getAttribute('x') === '40' && r.getAttribute('y') === '155' && r.getAttribute('height') === '1052');
+      // 사진 위 머리글(TYPOGRAPHY ESSAY · © 2026 · PYEOJIN GOTHIC)은 AMBIT처럼 없앰
+      [...svg.querySelectorAll('path')].forEach(n => { let b; try { b = n.getBBox(); } catch(e){ return; } if (b.y < 120 && b.height < 40) n.style.display = 'none'; });
       fitPy();
       pyItems = [];
       [...root.children].forEach(n => {
@@ -1406,10 +1407,10 @@
   let pyHero = [];
   function fitPy(){
     const k = pySvg.clientWidth / 1920; if (!k || !pyHero.length) return;
-    // BON-D 기준에 맞춤: 사진 시작 y=191, 아래 여백 47
-    const vh = detail.clientHeight / k, BOTTOM = 47, Y0 = 191, MAXH = 1207 - Y0;
+    // AMBIT 첫 화면과 같게: 사진이 창 위 40에서 시작, 아래 여백 40, 모서리 둥글게 (머리글은 숨김)
+    const vh = detail.clientHeight / k, BOTTOM = 40, Y0 = 40, MAXH = 1207 - Y0;
     const h = Math.max(420, Math.min(MAXH, vh - BOTTOM - Y0));
-    pyHero.forEach(r => { r.setAttribute('y', Y0); r.setAttribute('height', h.toFixed(1)); });
+    pyHero.forEach(r => { r.setAttribute('y', Y0); r.setAttribute('height', h.toFixed(1)); r.setAttribute('rx', 30); });
     const img = pySvg.querySelector('#pyHeroImg');   // 사진은 비율 그대로, 영역보다 크면 위 40% · 아래 60%로 잘림
     if (img){ const IH = Math.max(1840 * 980 / 1796, h); img.setAttribute('height', IH.toFixed(1)); img.setAttribute('y', (Y0 - (IH - h) * .4).toFixed(1)); }
   }
@@ -1611,12 +1612,22 @@
   const bondCrop = document.createElement('div');
   Object.assign(bondCrop.style, { position:'absolute', left:0, width:'100%', background:'#F7F7F8', pointerEvents:'none' });
   wrapBond.insertBefore(bondCrop, bondVideo);
+  // 잘린 아래쪽도 둥근 모서리가 되도록 양쪽 끝에 모서리 조각을 얹음
+  const bondCorners = [['100% 0', 60], ['0 0', 1860 - 29.35]].map(([at, x]) => {
+    const c = document.createElement('div');
+    Object.assign(c.style, { position:'absolute', left:`${x / 1920 * 100}%`, width:`${29.35 / 1920 * 100}%`, aspectRatio:'1', pointerEvents:'none',
+      background:`radial-gradient(farthest-side at ${at}, transparent 98%, #F7F7F8 100%)` });
+    wrapBond.insertBefore(c, bondVideo); return c;
+  });
   function fitBondHero(){
     const k = wrapBond.clientWidth / 1920; if (!k) return;
-    const vh = detail.clientHeight / k, TOP = 47, Y0 = 191, END = 1176;
+    // AMBIT 첫 화면과 같게: 사진이 창 위 40에서 시작, 아래 여백 40 (본문이 1840/1800배라 39.1)
+    const vh = detail.clientHeight / k, TOP = 39.1, Y0 = 39, END = 1171;
     const bottom = Math.max(Y0 + 420, Math.min(END, vh - TOP));
     bondCrop.style.top = `${bottom / BOND_H * 100}%`;
     bondCrop.style.height = `${Math.max(0, END - bottom) / BOND_H * 100}%`;
+    const cut = bottom < END - .5;
+    bondCorners.forEach(c => { c.style.display = cut ? '' : 'none'; c.style.top = `${(bottom - 29.35) / BOND_H * 100}%`; });
   }
   addEventListener('resize', () => { fitBondHero(); window.__fitAmbitHero && window.__fitAmbitHero(); });
 
@@ -2828,7 +2839,7 @@
     Object.assign(v.style, { left:`${x / 1920 * 100}%`, top:`${y / H * 100}%`, width:`${w / 1920 * 100}%`, height:`${h / H * 100}%`, background:bg });
     wrap.appendChild(v); return v;
   };
-  const veils = { pyeojin: mkVeil(wrapPy, 40, 191, 1840, 1016, 16220, '#FAFAFA'), bond: mkVeil(wrapBond, 60, 191, 1800, 1198, 43385, '#F7F7F8'), ambit: mkVeil(wrapAmbit, 40, 40, 1840, 1072, 17807, '#151515') };
+  const veils = { pyeojin: mkVeil(wrapPy, 40, 40, 1840, 1167, 16220, '#FAFAFA'), bond: mkVeil(wrapBond, 60, 39, 1800, 1132, 43385, '#F7F7F8'), ambit: mkVeil(wrapAmbit, 40, 40, 1840, 1072, 17807, '#151515') };
   wrapBond.style.setProperty('--oy', (680 / 43385 * 100) + '%');
   wrapPy.style.setProperty('--oy', (680 / 16220 * 100) + '%');
   wrapAmbit.style.setProperty('--oy', (650 / 17807 * 100) + '%');
@@ -2839,7 +2850,7 @@
   }
   function openDetail(key){
     const d = Object.values(DETAILS).find(x => x.hash === key); if (!d) return;
-    detailClose.classList.toggle('amb', d.hash === 'ambit');
+    detailClose.classList.toggle('amb', ['ambit','bond','pyeojin'].includes(d.hash));   // 첫 사진 안 왼쪽 위 (세 상세 공통)
     wrapAmbit.hidden = d.hash !== 'ambit'; wrapBond.hidden = d.hash !== 'bond'; wrapPy.hidden = d.hash !== 'pyeojin'; wrapPpg.hidden = d.hash !== 'bbegi';
     detail.style.background = d.bg;
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : d.hash === 'bbegi' ? '#FFFFFF' : '#151515'; ft.style.color = d.hash === 'bbegi' ? '#000' : '';   // 페이지 끝 배경색
