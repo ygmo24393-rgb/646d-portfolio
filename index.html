@@ -26,11 +26,15 @@
   #proj .card:hover .photo{opacity:.88}
   .gap20{width:100%;aspect-ratio:1920/60;background:#080808;margin-top:-2px;position:relative}
   #about{aspect-ratio:1920/1705;background:#080808}
-  /* WHO AM I 배경: 처음엔 흰색 → 섹션에 들어오면 검정으로 바뀜 (위로 돌아가면 다시 흰색) */
+  /* WHO AM I: 섹션에 들어오면 색이 반전 (검정 배경·흰 글자 → 흰 배경·검정 글자), 위로 돌아가면 원래대로 */
   .gap20,#about{transition:background-color .7s ease}
-  #aboutBg{transition:fill .7s ease}
-  html:not(.about-dark) .gap20,html:not(.about-dark) #about{background:#fff}
-  html:not(.about-dark) #aboutBg{fill:#fff}
+  #aboutBg,#about [fill="white"],#about [fill="#151515"]{transition:fill .7s ease}
+  #about [stroke="white"]{transition:stroke .7s ease}
+  html.about-in .gap20,html.about-in #about{background:#fff}
+  html.about-in #aboutBg{fill:#fff}
+  html.about-in #about [fill="white"]{fill:#080808}
+  html.about-in #about [stroke="white"]{stroke:#080808}
+  html.about-in #about [fill="#151515"]{fill:#ececec}
   /* ── 프로젝트 상세 (AMBIT) ── */
   #detail{position:fixed;inset:0;z-index:50;background:#151515;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
           overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
@@ -792,11 +796,11 @@
   snapGrid($('statement'));
 
 
-  // WHO AM I 진입 시 배경을 흰색 → 검정으로
+  // WHO AM I 진입 시 색 반전 (흰 배경 · 검정 글자)
   {
     const ab = $('about'), root = document.documentElement;
     const chk = () => { const r = ab.getBoundingClientRect();
-      root.classList.toggle('about-dark', r.top < innerHeight * .8); };
+      root.classList.toggle('about-in', r.top < innerHeight * .8); };
     addEventListener('scroll', () => requestAnimationFrame(chk), { passive:true });
     addEventListener('resize', chk); chk();
   }
