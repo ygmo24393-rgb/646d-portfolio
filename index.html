@@ -26,6 +26,11 @@
   #proj .card:hover .photo{opacity:.88}
   .gap20{width:100%;aspect-ratio:1920/60;background:#080808;margin-top:-2px;position:relative}
   #about{aspect-ratio:1920/1705;background:#080808}
+  /* WHO AM I 배경: 처음엔 흰색 → 섹션에 들어오면 검정으로 바뀜 (위로 돌아가면 다시 흰색) */
+  .gap20,#about{transition:background-color .7s ease}
+  #aboutBg{transition:fill .7s ease}
+  html:not(.about-dark) .gap20,html:not(.about-dark) #about{background:#fff}
+  html:not(.about-dark) #aboutBg{fill:#fff}
   /* ── 프로젝트 상세 (AMBIT) ── */
   #detail{position:fixed;inset:0;z-index:50;background:#151515;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
           overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
@@ -212,7 +217,7 @@
 <div class="gap20"></div>
 <!-- ═════════════ WHO AM I ═════════════ -->
 <svg id="about" class="layer" viewBox="0 0 1920 1705" xmlns="http://www.w3.org/2000/svg">
-<rect width="1920" height="1705" fill="#080808"/>
+<rect id="aboutBg" width="1920" height="1705" fill="#080808"/>
 <g class="rv" data-d="0"><path d="M392.455 307H387.213L385.172 284.708L375.286 307H369.884L366.602 278.505H371.324L373.485 301.597L383.771 278.505H388.373L390.494 301.597L400.86 278.505H405.742L392.455 307ZM425.995 307H421.552L423.754 294.393H408.866L406.665 307H402.222L407.225 278.505H411.667L409.546 290.591H424.434L426.555 278.505H430.997L425.995 307ZM442.564 307.4C434.84 307.4 430.557 302.758 430.557 295.954C430.557 285.749 436.44 278.105 446.646 278.105C454.29 278.105 458.652 282.747 458.652 289.591C458.652 299.756 452.969 307.4 442.564 307.4ZM442.844 303.758C450.328 303.758 454.21 297.355 454.21 289.911C454.21 284.868 451.288 281.747 446.366 281.747C438.882 281.747 435 288.15 435 295.634C435 300.677 437.921 303.758 442.844 303.758ZM492.388 307H488.025L486.665 300.437H473.618L469.976 307H465.174L481.062 278.505H486.505L492.388 307ZM486.144 296.995L483.303 282.627L475.339 296.995H486.144ZM524.772 307H520.53L524.812 282.587L511.205 307H507.403L502.401 282.587L498.118 307H493.876L498.879 278.505H505.682L510.285 300.397L522.651 278.505H529.775L524.772 307ZM541.371 307H536.928L541.931 278.505H546.373L541.371 307Z" fill="white"/><circle cx="78" cy="293" r="16" fill="white"/></g>
 <g class="rv" data-d="150"><!-- WHO AM I 소개 (한글) 18px --><text x="1130" y="294.5" font-size="18" letter-spacing="-0.54" fill="white" style="font-family:'Pretendard Variable',Pretendard,sans-serif;white-space:pre">안녕하세요! 나만의 판단 기준을 세워가는 디자이너 양유빈입니다. 디자인을 시작한 지 646일 동안 시안을</text><text x="1130" y="326" font-size="18" letter-spacing="-0.54" fill="white" style="font-family:'Pretendard Variable',Pretendard,sans-serif;white-space:pre">비교하고 피드백을 반영해 기준을 쌓았습니다. 배움을 다음 작업에 적용하며 더 나은 선택을 고민합니다.</text></g>
 <g class="rv" data-d="250"><!-- WHO AM I 소개 (영문) 14px --><text x="1130" y="368.5" font-size="14" letter-spacing="-0.28" fill="white" fill-opacity="0.3" style="font-family:'Creato Display',sans-serif;white-space:pre">Hi, I’m Yubeen Yang, a designer shaping my own point of view. Over 646 days, I’ve refined my approach by comparing</text><text x="1130" y="394.75" font-size="14" letter-spacing="-0.28" fill="white" fill-opacity="0.3" style="font-family:'Creato Display',sans-serif;white-space:pre">concepts and applying feedback. I bring what I learn to each new project.</text></g>
@@ -787,6 +792,14 @@
   snapGrid($('statement'));
 
 
+  // WHO AM I 진입 시 배경을 흰색 → 검정으로
+  {
+    const ab = $('about'), root = document.documentElement;
+    const chk = () => { const r = ab.getBoundingClientRect();
+      root.classList.toggle('about-dark', r.top < innerHeight * .8); };
+    addEventListener('scroll', () => requestAnimationFrame(chk), { passive:true });
+    addEventListener('resize', chk); chk();
+  }
   const rvEls = [...document.querySelectorAll('#proj .rv, #about .rv, #statement .rv')];
   rvEls.forEach(g => { g.style.opacity = 0; g.setAttribute('transform', 'translate(0 40)'); });
   // WHO AM I 본문: 도착하면 글자가 뒤섞이며(도도도독) 왼쪽부터 차례로 제자리를 찾음 → 끝나면 원래 윤곽선 글자로 교체
