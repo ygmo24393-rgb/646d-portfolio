@@ -98,7 +98,8 @@
   .hero{position:relative}
   #proj .row{cursor:pointer}
   /* WORKS 카테고리 탭 (ALL · WEB · UIUX · BX) */
-  #ftabs .tab{cursor:pointer}
+  #ftabs .tab{cursor:pointer;outline:none}
+  #ftabs .tab:focus-visible text{text-decoration:underline}
   #ftabs .tab text{fill:#A3A3A3;transition:fill .25s ease}
   #ftabs .tab:hover text,#ftabs .tab.on text{fill:#080808}
   #proj .slot{transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .45s ease}
@@ -484,7 +485,7 @@
   {
     const svg = $('proj'), NS = 'http://www.w3.org/2000/svg', box = $('ftabs');
     const CAT = { card1:'UIUX', card2:'UIUX', card3:'BX', card4:'WEB', card5:'WEB', card6:'BX' };   // 프로젝트별 카테고리 — 여기만 고치면 됨
-    const TABS = ['ALL', 'WEB', 'UIUX', 'BX'], X0 = 1125, GAP = 46, BASE = 576.5, FS = 19;
+    const TABS = ['ALL', 'WEB', 'UIUX', 'BX'], X0 = 1125, GAP = 46, BASE = 576.5, FS = 21;
     const tabs = []; let x = X0;
     TABS.forEach(name => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tab'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', name);
