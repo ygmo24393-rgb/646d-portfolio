@@ -59,7 +59,7 @@
   .dfoot .dmail::after{content:"";position:absolute;left:0;right:0;top:93%;height:clamp(1px,.2vw,4px);background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s ease-out}
   @media (hover:hover){.dfoot .dmail:hover::after{transform:scaleX(1)}}
   #detail .dwrap[hidden]{display:none}
-  #ppgHero{display:block;width:100%;height:auto;aspect-ratio:1920/1760;background:#fff}
+  #ppgHero{display:block;width:100%;height:auto;aspect-ratio:1920/1701;background:#fff}
   #ppgCut{position:relative;width:100%;aspect-ratio:1920/13280;overflow:hidden;background:#fff}   /* 원래 파란 표지(0~1880)와 마지막 THANKS(15160~)는 잘라냄 */
   #ppgImg{position:absolute;left:0;top:calc(-1880 / 13280 * 100%);display:block;width:100%;height:auto;aspect-ratio:1920/16013}
   /* UBER 상세: 원본 이미지를 두 조각으로 나눠 APP SERVICE 아래에 UI 구성요소(uber-app.svg)를 끼워 넣음 */
@@ -332,7 +332,7 @@
 <g><g class="card rv" id="card2" data-d="120"><rect class="thumb" x="1126" y="807" width="755" height="755" rx="31" fill="#F6F6F7"/><image class="thumbImg" href="thumbs/bond.webp?v=1" x="1126" y="807" width="755" height="755" clip-path="url(#thumbClip2)" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"/><text x="1126" y="1610" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">/02</text><text x="1191" y="1610" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">BON-D</text></g></g>
 <g><g class="card rv" id="card3" data-d="0"><rect class="thumb" x="351" y="1698" width="755" height="755" rx="31" fill="#F6F6F7"/><image class="thumbImg" href="thumbs/uber.webp?v=1" x="351" y="1698" width="755" height="755" clip-path="url(#thumbClip3)" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"/><text x="351" y="2501" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">/03</text><text x="416" y="2501" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">UBER</text></g></g>
 <g><g class="card rv" id="card4" data-d="120"><rect class="thumb" x="1126" y="1698" width="755" height="755" rx="31" fill="#F6F6F7"/><image class="thumbImg" href="thumbs/ambit.webp?v=1" x="1126" y="1698" width="755" height="755" clip-path="url(#thumbClip4)" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"/><text x="1126" y="2501" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">/04</text><text x="1191" y="2501" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">AMBIT(EN)</text></g></g>
-<g><g class="card rv" id="card5" data-d="0"><rect class="thumb" x="351" y="2595" width="755" height="755" rx="31" fill="#F6F6F7"/><image class="thumbImg" href="thumbs/pyeojin.webp?v=1" x="351" y="2595" width="755" height="755" clip-path="url(#thumbClip5)" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"/><text x="351" y="3398" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">/05</text><text x="416" y="3398" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">PYEOJIN GOTHIC (KR)</text></g></g>
+<g><g class="card rv" id="card5" data-d="0"><rect class="thumb" x="351" y="2595" width="755" height="755" rx="31" fill="#F6F6F7"/><image class="thumbImg" href="thumbs/pyeojin.webp?v=2" x="351" y="2595" width="755" height="755" clip-path="url(#thumbClip5)" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"/><text x="351" y="3398" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">/05</text><text x="416" y="3398" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">PYEOJIN GOTHIC (KR)</text></g></g>
 <g><g class="card rv" id="card6" data-d="120"><rect class="thumb" x="1126" y="2595" width="755" height="755" rx="31" fill="#F6F6F7"/><image class="thumbImg" href="thumbs/bbegi.webp?v=1" x="1126" y="2595" width="755" height="755" clip-path="url(#thumbClip6)" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"/><text x="1126" y="3398" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">/06</text><text x="1191" y="3398" font-size="29" fill="#080808" style="font-family:&quot;Creato Display&quot;,sans-serif" letter-spacing="-.4">BBEGI</text></g></g>
 </g>
 </svg>
@@ -356,7 +356,7 @@
     <div id="pySvg" role="img" aria-label="PYEOJIN GOTHIC (KR) — 프로젝트 상세"></div>
   </div>
   <div class="dwrap" id="wrapPpg" hidden>
-    <img id="ppgHero" src="bbegi-hero.webp?v=2" alt="BBEGI — ICON DESIGN" decoding="async">
+    <img id="ppgHero" src="bbegi-hero.webp?v=3" alt="BBEGI — ICON DESIGN" decoding="async">
     <div id="ppgCut"><img id="ppgImg" alt="BBEGI(빼기) — 프로젝트 상세" decoding="async"></div>
   </div>
   <div class="dwrap" id="wrapUber" hidden>
@@ -1431,9 +1431,10 @@
         const h = Math.max(420, Math.min(H0, vh - TOP - Y0));
         [r, clipR, bgR].forEach(el => el && el.setAttribute('height', h.toFixed(1)));
         // 사진은 원본 비율(3:2) 그대로 두고, 위 35% · 아래 65% 비율로 잘라 화면 속 문구와 손이 함께 보이게
-        const IH = 1840 / 1.5;
-        hero.setAttribute('height', IH.toFixed(1));
-        hero.setAttribute('y', (Y0 - (IH - h) * .35).toFixed(1));
+        // 새 첫 화면(타이포 시안)은 잘리지 않게 영역 안에 통째로 맞춤 (남는 곳은 같은 #1C1C1C 배경)
+        hero.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        hero.setAttribute('height', h.toFixed(1));
+        hero.setAttribute('y', Y0);
         heroParallax && heroParallax();
       };
       window.__fitAmbitHero();
@@ -1517,7 +1518,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=1', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=2', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -1541,7 +1542,7 @@
   let pyLoaded = null, pyItems = [];
   function loadPy(){
     if (pyLoaded) return pyLoaded;
-    pyLoaded = fetch('pyeojin-g2.svg?v=6').then(r => r.text()).then(txt => {
+    pyLoaded = fetch('pyeojin-g2.svg?v=7').then(r => r.text()).then(txt => {
       pySvg.innerHTML = txt;
       const svg = pySvg.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
       if (wrapPy.hidden) window.__pyPending = () => setupPy(svg); else setupPy(svg);
@@ -1584,7 +1585,7 @@
     const h = Math.max(420, Math.min(MAXH, vh - BOTTOM - Y0));
     pyHero.forEach(r => { r.setAttribute('y', Y0); r.setAttribute('height', h.toFixed(1)); r.setAttribute('rx', 30); });
     const img = pySvg.querySelector('#pyHeroImg');   // 사진은 비율 그대로, 영역보다 크면 위 40% · 아래 60%로 잘림
-    if (img){ const IH = Math.max(1840 * 980 / 1796, h); img.setAttribute('height', IH.toFixed(1)); img.setAttribute('y', (Y0 - (IH - h) * .4).toFixed(1)); }
+    if (img){ const IH = Math.max(1072, h); img.setAttribute('height', IH.toFixed(1)); img.setAttribute('y', (Y0 - (IH - h) * .4).toFixed(1)); }
   }
   addEventListener('resize', fitPy);
   function pyCheck(){
@@ -1781,6 +1782,15 @@
     wrapBond.insertBefore(d, bondVideo); return { d, r, done:false };
   });
   // 첫 화면: 위 여백(창 위 → UIUX DESIGN)과 사진 아래 여백을 같게 — 사진 아래쪽을 배경색으로 잘라냄
+  // 새 첫 화면 사진: 원래 사진 자리(60, 39, 1800×1132)에 덮어씀 (아래 잘림 막보다 밑에)
+  const bondHeroNew = document.createElement('img');
+  bondHeroNew.src = 'hero/bond.webp?v=1'; bondHeroNew.alt = ''; bondHeroNew.decoding = 'async';
+  Object.assign(bondHeroNew.style, { position:'absolute', left:`${60 / 1920 * 100}%`, top:`${39 / BOND_H * 100}%`, width:`${1800 / 1920 * 100}%`, height:`${1132 / BOND_H * 100}%`,
+    objectFit:'cover', borderRadius:`${29.35 / 1800 * 100}% / ${29.35 / 1132 * 100}%`, pointerEvents:'none' });
+  const bondHeroBack = document.createElement('div');   // 원래 사진 가장자리가 비치지 않게 배경색 판을 한 겹 깔아 둠
+  Object.assign(bondHeroBack.style, { position:'absolute', left:`${50 / 1920 * 100}%`, top:`${29 / BOND_H * 100}%`, width:`${1820 / 1920 * 100}%`, height:`${1152 / BOND_H * 100}%`, background:'#F7F7F8', pointerEvents:'none' });
+  wrapBond.insertBefore(bondHeroBack, bondVideo);
+  wrapBond.insertBefore(bondHeroNew, bondVideo);
   const bondCrop = document.createElement('div');
   Object.assign(bondCrop.style, { position:'absolute', left:0, width:'100%', background:'#F7F7F8', pointerEvents:'none' });
   wrapBond.insertBefore(bondCrop, bondVideo);
@@ -3022,7 +3032,7 @@
   }
   function openDetail(key){
     const d = Object.values(DETAILS).find(x => x.hash === key); if (!d) return;
-    detailClose.classList.toggle('amb', ['ambit','bond','pyeojin','uber'].includes(d.hash));   // 첫 사진 안 왼쪽 위 (세 상세 공통)
+    detailClose.classList.toggle('amb', ['ambit','bond','pyeojin','uber','bbegi'].includes(d.hash));   // 첫 사진 안 왼쪽 위 (세 상세 공통)
     wrapAmbit.hidden = d.hash !== 'ambit'; wrapBond.hidden = d.hash !== 'bond'; wrapPy.hidden = d.hash !== 'pyeojin'; wrapPpg.hidden = d.hash !== 'bbegi'; wrapUber.hidden = d.hash !== 'uber';
     detail.style.background = d.bg;
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : (d.hash === 'bbegi' || d.hash === 'uber') ? '#FFFFFF' : '#151515'; ft.style.color = (d.hash === 'bbegi' || d.hash === 'uber') ? '#000' : '';   // 페이지 끝 배경색
