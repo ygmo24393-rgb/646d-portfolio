@@ -626,11 +626,12 @@
   el('rect', {x:SNAP(365), y:74.99, width:52.88, height:.9}, M.nav1.inner);
   M.nav2 = line(md, mc, {x:SNAP(516.95), y:73.19, size:18, ls:.264, text:'ABOUT'});
   M.nav3 = line(md, mc, {x:SNAP(669.97), y:73.19, size:18, ls:.377, text:'WORK'});
+  M.nav4 = line(md, mc, {x:SNAP(822.97), y:73.19, size:18, ls:.3, text:'CONTACT'});
   /* ───────── 고정 헤더 : 로고 + HOME / ABOUT / WORK (지금 보고 있는 곳에 밑줄) ───────── */
   {
     const NS = 'http://www.w3.org/2000/svg', hdr = $('hdr');
     const logo = M.logo.inner.cloneNode(true); logo.setAttribute('fill', 'white'); hdr.appendChild(logo);
-    const navs = [M.nav1, M.nav2, M.nav3].map((m, i) => {
+    const navs = [M.nav1, M.nav2, M.nav3, M.nav4].map((m, i) => {
       const t = m.t.cloneNode(true); t.setAttribute('fill', 'white');
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'nav');
       const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('fill', 'transparent');
@@ -643,7 +644,8 @@
     const bar = document.createElementNS(NS, 'rect'); bar.setAttribute('y', 74.99); bar.setAttribute('height', .9); bar.setAttribute('fill', 'white');
     hdr.appendChild(bar);
     const targets = [() => 0, () => document.getElementById('about').getBoundingClientRect().top + scrollY,
-                     () => document.getElementById('proj').getBoundingClientRect().top + scrollY];
+                     () => document.getElementById('proj').getBoundingClientRect().top + scrollY,
+                     () => document.getElementById('contact').getBoundingClientRect().top + scrollY];
     const go = i => scrollTo({ top: Math.max(0, targets[i]()), behavior: 'smooth' });
     let boxes = [];
     const measure = () => { boxes = navs.map(n => { const b = n.t.getBBox();
@@ -655,6 +657,7 @@
     let cur = -1, bx = 0, bw = 0, tx = 0, tw = 0, raf = 0;
     const active = () => {
       const mid = scrollY + innerHeight * .4;
+      if (mid >= targets[3]() || innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return 3;
       if (mid >= targets[2]()) return 2;
       if (mid >= targets[1]()) return 1;
       return 0;
