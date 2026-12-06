@@ -101,6 +101,7 @@
   #proj .rows:hover .row path{opacity:.35}
   #proj .rows .row:hover path{opacity:1}
   #main{background:transparent;z-index:2;opacity:0;transition:opacity .4s}
+  #main{filter:invert(1)}   /* 메인 색 반전: 흰 바탕·검정 글자 → 검정 바탕·흰 글자, 끝에 덮이는 검정 면 → 흰색 */
   #main.ready{opacity:1}
   /* 고정 헤더: 흰 바탕 위에선 검정, 검정 위에선 흰색으로 보이게 (difference) */
   #hdr{position:fixed;left:0;top:0;width:100%;height:auto;z-index:40;pointer-events:none;mix-blend-mode:difference;
