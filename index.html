@@ -1568,7 +1568,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=3', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=4', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -1835,21 +1835,22 @@
   // 새 첫 화면 사진: 원래 사진 자리(60, 39, 1800×1132)에 덮어씀 (아래 잘림 막보다 밑에)
   const bondHeroNew = document.createElement('img');
   bondHeroNew.src = 'hero/bond.webp?v=1'; bondHeroNew.alt = ''; bondHeroNew.decoding = 'async';
-  Object.assign(bondHeroNew.style, { position:'absolute', left:`${60 / 1920 * 100}%`, top:`${39 / BOND_H * 100}%`, width:`${1800 / 1920 * 100}%`, height:`${1132 / BOND_H * 100}%`,
-    objectFit:'cover', borderRadius:`${29.35 / 1800 * 100}% / ${29.35 / 1132 * 100}%`, pointerEvents:'none' });
+  Object.assign(bondHeroNew.style, { position:'absolute', left:`${60 / 1920 * 100}%`, top:`${39 / BOND_H * 100}%`, width:`${1800 / 1920 * 100}%`, height:`${1132 / BOND_H * 100}%`,   /* 본문이 1840/1800배로 늘어나 있어서 화면에서는 40~1880 (그리드) */
+    margin:0, maxWidth:'none', objectFit:'cover', borderRadius:`${29.35 / 1800 * 100}% / ${29.35 / 1132 * 100}%`, pointerEvents:'none' });
   const bondHeroBack = document.createElement('div');   // 원래 사진 가장자리가 비치지 않게 배경색 판을 한 겹 깔아 둠
-  Object.assign(bondHeroBack.style, { position:'absolute', left:`${50 / 1920 * 100}%`, top:`${29 / BOND_H * 100}%`, width:`${1820 / 1920 * 100}%`, height:`${1152 / BOND_H * 100}%`, background:'#F7F7F8', pointerEvents:'none' });
+  Object.assign(bondHeroBack.style, { position:'absolute', left:0, top:`${20 / BOND_H * 100}%`, width:'100%', height:`${1170 / BOND_H * 100}%`, background:'#F7F7F8', pointerEvents:'none' });
+  bondHeroBack.dataset.gfx = 1; bondHeroNew.dataset.gfx = 1;   // 그리드 보정(bondGridFix)에서 제외 — 이미 40~1880에 맞춤
   wrapBond.insertBefore(bondHeroBack, bondVideo);
   wrapBond.insertBefore(bondHeroNew, bondVideo);
   const bondCrop = document.createElement('div');
   Object.assign(bondCrop.style, { position:'absolute', left:0, width:'100%', background:'#F7F7F8', pointerEvents:'none' });
-  wrapBond.insertBefore(bondCrop, bondVideo);
+  bondCrop.dataset.gfx = 1; wrapBond.insertBefore(bondCrop, bondVideo);
   // 잘린 아래쪽도 둥근 모서리가 되도록 양쪽 끝에 모서리 조각을 얹음
   const bondCorners = [['100% 0', 60], ['0 0', 1860 - 29.35]].map(([at, x]) => {
     const c = document.createElement('div');
     Object.assign(c.style, { position:'absolute', left:`${x / 1920 * 100}%`, width:`${29.35 / 1920 * 100}%`, aspectRatio:'1', pointerEvents:'none',
       background:`radial-gradient(farthest-side at ${at}, transparent 98%, #F7F7F8 100%)` });
-    wrapBond.insertBefore(c, bondVideo); return c;
+    c.dataset.gfx = 1; wrapBond.insertBefore(c, bondVideo); return c;
   });
   function fitBondHero(){
     const k = wrapBond.clientWidth / 1920; if (!k) return;
