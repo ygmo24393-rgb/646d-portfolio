@@ -1539,13 +1539,18 @@
   let pyLoaded = null, pyItems = [];
   function loadPy(){
     if (pyLoaded) return pyLoaded;
-    pyLoaded = fetch('pyeojin-g2.svg?v=5').then(r => r.text()).then(txt => {
+    pyLoaded = fetch('pyeojin-g2.svg?v=6').then(r => r.text()).then(txt => {
       pySvg.innerHTML = txt;
       const svg = pySvg.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
       if (wrapPy.hidden) window.__pyPending = () => setupPy(svg); else setupPy(svg);
     }).catch(e => { pyLoaded = null; console.error(e); });
     return pyLoaded;
   }
+  // 펴진고딕: 요소 자신·부모의 transform까지 반영한 SVG 전체 좌표 기준 상자
+  function rootBBox(n){ const b = n.getBBox(), svg = n.ownerSVGElement, m = svg.getScreenCTM().inverse().multiply(n.getScreenCTM());
+    const P = (x, y) => ({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }), q = [P(b.x, b.y), P(b.x + b.width, b.y), P(b.x, b.y + b.height), P(b.x + b.width, b.y + b.height)];
+    const xs = q.map(o => o.x), ys = q.map(o => o.y), x = Math.min(...xs), y = Math.min(...ys);
+    return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }; }
   function setupPy(svg){
     {
       const root = svg.querySelector(':scope > g') || svg;
@@ -1556,14 +1561,16 @@
       fitPy();
       pyItems = [];
       [...root.children].forEach(n => {
-        if (!n.getBBox) return; let bb; try { bb = n.getBBox(); } catch(e){ return; }
+        if (!n.getBBox) return; let bb; try { bb = rootBBox(n); } catch(e){ return; }
         if (bb.width >= 1880 || bb.height >= 1000 || bb.width * bb.height < 4 || bb.y < 1300) return;
-        n.setAttribute('opacity', 0); n.setAttribute('transform', (n.getAttribute('transform') || '') + ' translate(0 40)');
-        n._base = n.getAttribute('transform').replace(' translate(0 40)', '');
         pyItems.push({ n, top: bb.y, shown: false });
       });
       setupPyType(svg);
-      setupPyFX(svg, root);
+      setupPyFX(svg, root);   // 상자 계산이 끝난 뒤에 등장용으로 숨김 (숨김 이동이 계산에 섞이지 않게)
+      pyItems.forEach(({ n }) => {
+        n.setAttribute('opacity', 0); n.setAttribute('transform', (n.getAttribute('transform') || '') + ' translate(0 40)');
+        n._base = n.getAttribute('transform').replace(' translate(0 40)', '');
+      });
       pyCheck();
     }
   }
@@ -1643,7 +1650,7 @@
   let pyScrollFX = null;
   function setupPyFX(svg, root){
     const NS = 'http://www.w3.org/2000/svg', PUR = '#C03FFB';
-    const bbOf = n => { try { const b = n.getBBox(); return b; } catch(e){ return null; } };
+    const bbOf = n => { try { return rootBBox(n); } catch(e){ return null; } };
     const all = sel => [...svg.querySelectorAll(sel)].filter(n => !n.closest('defs,mask,clipPath'));
     const hitRect = (b, pad = 0) => { const h = document.createElementNS(NS, 'rect');
       h.setAttribute('x', b.x - pad); h.setAttribute('y', b.y - pad); h.setAttribute('width', b.width + pad * 2); h.setAttribute('height', b.height + pad * 2);
@@ -1654,7 +1661,7 @@
     // 0) LETTER SPACING(-1% · -2% · -3%): 음절 사이 자간을 보라 네모로 보여줌
     const LINES = [[4, 4, 3, 3, 3, 2], [1, 3, 3, 2, 3, 3, 3]];
     const pySp = all('path[fill="#454545"]').filter(p => { const b = bbOf(p); return b && b.y > 10714 && b.y < 11314 && b.width > 600; })
-      .map(p => { const b = bbOf(p); return spacingFX(p, { color: PUR, alpha: .55, minW: 6, space: 9, lines: LINES, hit: { x: 60, y: b.y - 40, w: 1800, h: b.height + 80 } }); });
+      .map(p => { const b = bbOf(p), o = spacingFX(p, { color: PUR, alpha: .55, minW: 6, space: 9, lines: LINES, hit: { x: 60, y: b.y - 40, w: 1800, h: b.height + 80 } }); o.top = b.y; return o; });
     const pySpCheck = () => { const k = pySvg.clientWidth / 1920; if (!k) return; const mid = (detail.scrollTop + detail.clientHeight * .6) / k;
       pySp.forEach(o => { if (!o.auto && o.top < mid){ o.auto = true; o.play(true); setTimeout(() => o.play(false), 2600); } }); };
     detail.addEventListener('scroll', () => { if (!wrapPy.hidden) requestAnimationFrame(pySpCheck); }, { passive:true });
