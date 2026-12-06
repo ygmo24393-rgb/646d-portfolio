@@ -1370,6 +1370,7 @@
     const items = [];
     [...root.children].forEach(node => {
       if (node.tagName === 'defs' || node === anat.grp) return;
+      if (node.tagName === 'rect' && node.getAttribute('fill') === '#1C1C1C') return;   // Anatomy 뒤 회색 띠는 따로 올라오지 않고 제자리에 고정
       let bb; try { bb = node.getBBox(); } catch(e){ return; }
       if (bb.width >= 1880 || bb.height >= 1400 || bb.width * bb.height < 4) return;   // 섹션 배경 등은 그대로
       if (bb.y > 3400 && bb.y < 4300) return;   // 415 Glyphs 표(670 · 494 · 0 · -170) 구간도 고정
