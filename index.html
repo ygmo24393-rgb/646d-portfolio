@@ -60,6 +60,7 @@
   @media (hover:hover){.dfoot .dmail:hover::after{transform:scaleX(1)}}
   #detail .dwrap[hidden]{display:none}
   #ppgHero{display:block;width:100%;height:auto;aspect-ratio:1920/1701;background:#fff}
+  .ppgPart{display:block;width:100%;height:auto;background:#fff}
   #ppgCut{position:relative;width:100%;aspect-ratio:1920/13280;overflow:hidden;background:#fff}   /* 원래 파란 표지(0~1880)와 마지막 THANKS(15160~)는 잘라냄 */
   #ppgImg{position:absolute;left:0;top:calc(-1880 / 13280 * 100%);display:block;width:100%;height:auto;aspect-ratio:1920/16013}
   /* UBER 상세: 원본 이미지를 두 조각으로 나눠 APP SERVICE 아래에 UI 구성요소(uber-app.svg)를 끼워 넣음 */
@@ -357,7 +358,7 @@
   </div>
   <div class="dwrap" id="wrapPpg" hidden>
     <img id="ppgHero" src="bbegi-hero.webp?v=3" alt="BBEGI — ICON DESIGN" decoding="async">
-    <div id="ppgCut"><img id="ppgImg" alt="BBEGI(빼기) — 프로젝트 상세" decoding="async"></div>
+    <div id="ppgNew"><img class="ppgPart" src="bbegi/p0.webp?v=1" alt="BBEGI(빼기) — 프로젝트 상세" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p1.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p2.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p3.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p4.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/1455"></div>
   </div>
   <div class="dwrap" id="wrapUber" hidden>
     <div class="ucut a"><img class="uimg" alt="UBER — 프로젝트 상세" decoding="async">
@@ -3037,7 +3038,7 @@
     detail.style.background = d.bg;
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : (d.hash === 'bbegi' || d.hash === 'uber') ? '#FFFFFF' : '#151515'; ft.style.color = (d.hash === 'bbegi' || d.hash === 'uber') ? '#000' : '';   // 페이지 끝 배경색
     if (d.img){ if (!bondImg.getAttribute('src')) bondImg.setAttribute('src', d.src); bondReset(); requestAnimationFrame(fitBondHero); setTimeout(bondCheck, 450); setTimeout(bondGridFix, 60); setTimeout(bondGridFix, 1200); }
-    else if (d.hash === 'bbegi'){ if (!ppgImg.getAttribute('src')) ppgImg.setAttribute('src', d.src); }
+    else if (d.hash === 'bbegi'){ /* 새 시안 이미지(bbegi/p0~p4)는 HTML에 바로 들어 있음 */ }
     else if (d.hash === 'uber'){ [...uberImgs, ...wrapUber.querySelectorAll('.uimg1')].forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
     else if (d.hash === 'pyeojin'){ if (window.__pyPending){ const f = window.__pyPending; window.__pyPending = null; f(); } pyReset(); loadPy(); requestAnimationFrame(fitPy); setTimeout(pyCheck, 450); }
     else { if (window.__ambitPending){ const f = window.__ambitPending; window.__ambitPending = null; f(); } loadDetail(d.src); requestAnimationFrame(() => window.__fitAmbitHero && window.__fitAmbitHero()); }
