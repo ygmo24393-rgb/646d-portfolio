@@ -117,6 +117,8 @@
   #detailSvg > svg{display:block;width:100%;height:auto}
   #pySvg{width:100%;aspect-ratio:1920/16834;background:#FAFAFA}
   #pySvg > svg{display:block;width:100%;height:auto}
+  #ambHero .ahi{opacity:0;transform:translateY(46px);transform-box:fill-box;transition-property:opacity,transform;transition-duration:.9s,1.1s;transition-timing-function:ease,cubic-bezier(.2,.7,.2,1)}
+  #ambHero .ahi.on{opacity:1;transform:none}
   #glyphBig,#glyphPanel{display:none!important}   /* 415 GLYPHS 섹션 삭제 */
   #glyphBig{position:absolute;left:calc(40/1920*100%);top:calc(3497.66/17807*100%);width:calc(755/1920*100%);height:calc(709.68/17807*100%);pointer-events:none;overflow:hidden}
   #bigPath{transition:opacity .25s ease}
@@ -1412,8 +1414,8 @@
       });
     }
     // 2) 첫 사진은 스크롤에 따라 살짝 확대 → 원래 크기로 (패럴랙스)
-    const hero = svg.querySelector('image');
-    let heroBox = null;
+    const hero = svg.querySelector('#ambHero') || svg.querySelector('image');
+    let heroBox = null, heroPar = null;
     if (hero){   // 확대돼도 원래 사진 영역 밖으로 넘치지 않게
       hero.setAttribute('x', 40); hero.setAttribute('width', 1840);   // 마진 40 · 양끝까지
       const cp = document.createElementNS(NS, 'clipPath'); cp.id = 'heroClip';
@@ -1421,7 +1423,11 @@
       ['x','y','width','height'].forEach(k => r.setAttribute(k, hero.getAttribute(k))); cp.appendChild(r); heroBox = r;
       (svg.querySelector('defs') || svg).appendChild(cp);
       const hg = document.createElementNS(NS, 'g'); hg.setAttribute('clip-path', 'url(#heroClip)');
-      hero.parentNode.insertBefore(hg, hero); hg.appendChild(hero);
+      hero.parentNode.insertBefore(hg, hero); heroPar = document.createElementNS(NS, 'g'); hg.appendChild(heroPar); heroPar.appendChild(hero);
+      // 첫 화면 문구: 열릴 때마다 한 줄씩 차례로 아래에서 떠오름
+      const ahi = [...hero.querySelectorAll('.ahi')];
+      window.__ambHeroPlay = () => { ahi.forEach(g => g.classList.remove('on')); void hero.getBoundingClientRect(); setTimeout(() => ahi.forEach(g => g.classList.add('on')), 380); };
+      window.__ambHeroPlay();
       // 첫 화면: 위 여백(창 위 → TYPOGRAPHY ESSAY)과 아래 여백(사진 아래 → 창 아래)을 같게
       const clipR = svg.querySelector('#clip11_2835_41479 rect');
       const bgR = [...svg.querySelectorAll('rect')].find(x => x.getAttribute('fill') === '#010101' && (x.getAttribute('transform') || '').includes('60 184'));
@@ -1447,7 +1453,7 @@
       if (!hero) return;
       const p = Math.min(1, detail.scrollTop / (detail.clientHeight * .9));
       const bx = heroBox || hero, s = 1.06 - .06 * p, cx = +bx.getAttribute('x') + +bx.getAttribute('width') / 2, cy = +bx.getAttribute('y') + +bx.getAttribute('height') / 2;
-      hero.setAttribute('transform', `translate(${cx} ${cy + p * 40}) scale(${s.toFixed(4)}) translate(${-cx} ${-cy})`);
+      (heroPar || hero).setAttribute('transform', `translate(${cx} ${cy + p * 40}) scale(${s.toFixed(4)}) translate(${-cx} ${-cy})`);
     }
     // 3) 큰 타이포(Anatomy · Hierarchy · Weight Matters)는 스크롤에 따라 좌우로 흐름 — 줄마다 방향을 번갈아
     const drifters = [];
@@ -1522,7 +1528,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=2', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=3', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -3044,7 +3050,7 @@
     else if (d.hash === 'bbegi'){ /* 새 시안 이미지(bbegi/p0~p4)는 HTML에 바로 들어 있음 */ }
     else if (d.hash === 'uber'){ [...uberImgs, ...wrapUber.querySelectorAll('.uimg1')].forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
     else if (d.hash === 'pyeojin'){ if (window.__pyPending){ const f = window.__pyPending; window.__pyPending = null; f(); } pyReset(); loadPy(); requestAnimationFrame(fitPy); setTimeout(pyCheck, 450); }
-    else { if (window.__ambitPending){ const f = window.__ambitPending; window.__ambitPending = null; f(); } loadDetail(d.src); requestAnimationFrame(() => window.__fitAmbitHero && window.__fitAmbitHero()); }
+    else { if (window.__ambitPending){ const f = window.__ambitPending; window.__ambitPending = null; f(); } loadDetail(d.src); requestAnimationFrame(() => window.__fitAmbitHero && window.__fitAmbitHero()); window.__ambHeroPlay && window.__ambHeroPlay(); }
     lastScroll = scrollY;
     detail.scrollTop = 0;
     detail.classList.add('open'); detail.setAttribute('aria-hidden', 'false');
