@@ -624,11 +624,11 @@
   M.logo.t.remove();
   const logoG = el('g', {transform:'translate(40 36)'}, M.logo.inner);   // 새 로고 yubin® (기준선 맞춤)
   ['M1.836 47.664V44.536H3.604C5.644 44.536 6.834 43.55 6.834 41.918C6.834 41.408 6.732 40.83 6.494 40.218L0.238 23.456H4.828L9.384 37.6L13.94 23.456H18.53L12.274 40.218C10.166 45.896 7.854 47.664 3.57 47.664H1.836ZM26.3418 41.34C22.3298 41.34 20.3578 39.3 20.3578 35.05V23.456H24.7438V34.2C24.7438 36.58 25.5938 37.77 27.7358 37.77C30.0478 37.77 31.5438 36.104 31.5438 33.248V23.456H35.9298V41H31.7478V38.144C30.7958 40.014 29.2318 41.34 26.3418 41.34ZM48.9095 41.34C45.9515 41.34 44.2515 40.048 43.2995 38.008V41H39.1175V16.792H43.5035V26.108C44.4895 24.204 46.2575 23.116 48.9095 23.116C53.6355 23.116 56.6275 26.482 56.6275 32.228C56.6275 37.974 53.6355 41.34 48.9095 41.34ZM47.8555 38.008C50.4735 38.008 52.2415 36.24 52.2415 32.228C52.2415 28.216 50.4735 26.448 47.8555 26.448C45.2715 26.448 43.5035 28.216 43.5035 32.228C43.5035 36.24 45.2715 38.008 47.8555 38.008ZM63.525 41H59.139V23.456H63.525V41ZM61.349 20.838C59.717 20.838 58.799 19.852 58.799 18.56C58.799 17.268 59.717 16.282 61.349 16.282C62.981 16.282 63.865 17.268 63.865 18.56C63.865 19.852 62.981 20.838 61.349 20.838ZM82.2813 41H77.8953V30.256C77.8953 27.876 77.0453 26.686 74.9033 26.686C72.5913 26.686 71.0953 28.352 71.0953 31.208V41H66.7093V23.456H70.8913V26.312C71.8433 24.442 73.4073 23.116 76.2633 23.116C80.2753 23.116 82.2813 25.156 82.2813 29.406V41Z','M92.768 24.8C90.144 24.8 88.48 23.104 88.48 20.624C88.48 18.144 90.144 16.448 92.768 16.448C95.392 16.448 97.072 18.144 97.072 20.624C97.072 23.104 95.392 24.8 92.768 24.8ZM92.768 24.144C94.96 24.144 96.304 22.736 96.304 20.624C96.304 18.528 94.96 17.12 92.768 17.12C90.592 17.12 89.232 18.528 89.232 20.624C89.232 22.736 90.592 24.144 92.768 24.144ZM94.48 19.728C94.48 20.256 94.224 20.608 93.744 20.752C94.192 20.864 94.416 21.168 94.416 21.616V22.288C94.416 22.464 94.448 22.608 94.48 22.704H93.68C93.632 22.592 93.6 22.464 93.6 22.288V21.712C93.6 21.184 93.264 21.04 92.816 21.04H92.08V22.704H91.264V18.544H93.152C94 18.544 94.48 18.992 94.48 19.728ZM93.648 19.792C93.648 19.36 93.44 19.184 92.896 19.184H92.08V20.4H92.896C93.44 20.4 93.648 20.224 93.648 19.792Z'].forEach(d => el('path', {d}, logoG));
-  M.nav1 = line(md, mc, {x:SNAP(364.97), y:73.19, size:18, ls:.273, text:'HOME'});
+  M.nav1 = line(md, mc, {x:SNAP(364.97), y:73.19, size:18, ls:.273, text:'home'});
   el('rect', {x:SNAP(365), y:74.99, width:52.88, height:.9}, M.nav1.inner);
-  M.nav2 = line(md, mc, {x:470, y:73.19, size:18, ls:.264, text:'ABOUT'});
-  M.nav3 = line(md, mc, {x:590, y:73.19, size:18, ls:.377, text:'WORK'});
-  M.nav4 = line(md, mc, {x:710, y:73.19, size:18, ls:.3, text:'CONTACT'});
+  M.nav2 = line(md, mc, {x:470, y:73.19, size:18, ls:.264, text:'about'});
+  M.nav3 = line(md, mc, {x:590, y:73.19, size:18, ls:.377, text:'work'});
+  M.nav4 = line(md, mc, {x:710, y:73.19, size:18, ls:.3, text:'contact'});
   /* ───────── 고정 헤더 : 로고 + HOME / ABOUT / WORK (지금 보고 있는 곳에 밑줄) ───────── */
   {
     const NS = 'http://www.w3.org/2000/svg', hdr = $('hdr');
@@ -681,16 +681,16 @@
     addEventListener('resize', () => { measure(); cur = -1; upd(); });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { measure(); cur = -1; upd(); hdr.classList.add('on'); });
   }
-  M.pf1  = line(md, mc, {x:SNAP(1435.97), y:72.9, size:18, ls:-.262, text:'Portfolio'});
+  M.pf1  = line(md, mc, {x:SNAP(1435.97), y:72.9, size:18, ls:-.262, text:'portfolio'});
   M.pf2  = line(md, mc, {x:SNAP(1435.95), y:99, size:18, ls:-.388, text:'© 2026'});
-  M.tt1  = line(md, mc, {x:SNAP(365), y:259, size:48, ls:-.955, italic:true, text:'Design In Progress...'});
-  M.d1a  = line(md, mc, {x:SNAP(364.97), y:661, size:18, ls:-.125, text:'DAY . 1'});
+  M.tt1  = line(md, mc, {x:SNAP(365), y:259, size:48, ls:-.955, italic:true, text:'design in progress...'});
+  M.d1a  = line(md, mc, {x:SNAP(364.97), y:661, size:18, ls:-.125, text:'day . 1'});
   M.d1b  = line(md, mc, {x:SNAP(364.95), y:689, size:18, ls:.468}); M.d1b.t.textContent = '2025.03.04';
-  M.d2a  = line(md, mc, {x:SNAP(1433.97), y:660, size:18, ls:-.148, text:'DAY . 646'});
+  M.d2a  = line(md, mc, {x:SNAP(1433.97), y:660, size:18, ls:-.148, text:'day . 646'});
   M.d2b  = line(md, mc, {x:SNAP(1435.95), y:689, size:18, ls:.487}); M.d2b.t.textContent = '2026.12.09';
   M.in1  = line(md, mc, {x:SNAP(1433.96), y:982, size:20, ls:.2});
-  M.in1.t.innerHTML = 'DAY 1<tspan dx="4">에 디자인을 시작해,</tspan>';   // '1'과 '에' 사이 살짝 띄움
-  M.in2  = line(md, mc, {x:SNAP(1433.96), y:1011, size:20, ls:.2, text:'DAY 646은 그동안 쌓아 온 경험을 뜻합니다.'});
+  M.in1.t.innerHTML = 'day 1<tspan dx="4">에 디자인을 시작해,</tspan>';   // '1'과 '에' 사이 살짝 띄움
+  M.in2  = line(md, mc, {x:SNAP(1433.96), y:1011, size:20, ls:.2, text:'day 646은 그동안 쌓아 온 경험을 뜻합니다.'});
   const mOdo = odometer(md, mc, { pens:[352.0, 524.16, 701.41, 873.57].map(v => v - 20 + 2 * COLD + 8), y:1011, size:300, stroke:6, extra:[null, null, null, 'D'] });
   mOdo.wraps.forEach(w => w._off = 260);
 
@@ -740,7 +740,7 @@
     mOdo.set(v);
     setHandle(Math.max(1, Math.min(TOTAL, v)));
     const day = Math.max(1, Math.min(TOTAL, Math.round(v)));
-    if (day !== mShown){ mShown = day; M.d2a.t.textContent = `DAY . ${day}`; dateParts(M.d2b.t, fmt(day)); }
+    if (day !== mShown){ mShown = day; M.d2a.t.textContent = `day . ${day}`; dateParts(M.d2b.t, fmt(day)); }
     if (mirrorsReady) sync();
   }
 
