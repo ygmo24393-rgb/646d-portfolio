@@ -533,7 +533,7 @@
       });
     }
     const CAT = { card1:'UIUX', card2:'UIUX', card3:'UIUX', card4:'WEB', card5:'WEB', card6:'BX' };   // 프로젝트별 카테고리 — 여기만 고치면 됨
-    const TABS = ['ALL', 'WEB', 'UIUX', 'BX'], X0 = 970, GAP = 52, BASE = 578, FS = 26;
+    const TABS = ['ALL', 'WEB', 'UIUX', 'BX'], X0 = 1124,   /* 점의 왼쪽 끝 = 오른쪽 카드 시작선(1125) */ GAP = 52, BASE = 578, FS = 26;
     const tabs = []; let x = X0;
     TABS.forEach(name => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tab'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', name);
