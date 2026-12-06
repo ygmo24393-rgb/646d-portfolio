@@ -1445,7 +1445,7 @@
       const mid = (detail.scrollTop + detail.clientHeight * .62) / scale();
       if (anat.length && !canHover && !anatPlayed && anat.top + 120 < mid) playAnatomy();
       if (wtRows.length && !wtPlayed && 6300 < mid) playWeights();
-      if (compares.length && !comparePlayed && 7843 < mid) playCompare();
+      // R·Q 비교는 자동 재생하지 않음 — 카드에 마우스를 올렸을 때만 (요청)
       let k = 0;
       items.forEach(w => {
         if (shown.has(w) || w._top >= bottom) return;
