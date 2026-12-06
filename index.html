@@ -112,10 +112,11 @@
   /* 영상의 어두운 배경을 섹션 배경에 녹임: 'lighten'은 더 밝은 쪽만 보여서, 브라우저마다 영상 색이 달라도 경계가 생기지 않음 */
   #wrapBond .bvid{position:absolute;display:block;object-fit:cover;cursor:pointer;background:transparent;mix-blend-mode:lighten}
   #wrapBond .wipe{position:absolute;transform-origin:50% 0;will-change:transform;pointer-events:none}
-  #detailSvg{width:100%;aspect-ratio:1920/17807;background:#151515}
+  #detailSvg{width:100%;aspect-ratio:1920/16350;background:#151515}
   #detailSvg > svg{display:block;width:100%;height:auto}
   #pySvg{width:100%;aspect-ratio:1920/16834;background:#FAFAFA}
   #pySvg > svg{display:block;width:100%;height:auto}
+  #glyphBig,#glyphPanel{display:none!important}   /* 415 GLYPHS 섹션 삭제 */
   #glyphBig{position:absolute;left:calc(40/1920*100%);top:calc(3497.66/17807*100%);width:calc(755/1920*100%);height:calc(709.68/17807*100%);pointer-events:none;overflow:hidden}
   #bigPath{transition:opacity .25s ease}
   #glyphPanel{position:absolute;left:calc(970/1920*100%);top:calc(3454.33/17807*100%);width:calc(933/1920*100%);height:calc(752.23/17807*100%);
@@ -1141,7 +1142,7 @@
     const root = svg.querySelector(':scope > g') || svg;
     // LETTER SPACING 두 줄: 글자 사이 자간을 초록 네모로 보여줌 (다른 설정이 끝난 뒤 → 맨 위에 그려지게)
     requestAnimationFrame(() => {
-    const ambSp = [...svg.querySelectorAll('path[fill="#151515"]')].filter(p => { const b = p.getBBox(); return b.y > 11500 && b.y < 11900 && b.width > 900; })
+    const ambSp = [...svg.querySelectorAll('path[fill="#151515"]')].filter(p => { const b = p.getBBox(); return b.y > 10043 && b.y < 10443 && b.width > 900; })
       .map(p => { const b = p.getBBox(); return spacingFX(p, { color: '#02D6AC', alpha: .55, minW: 5, space: 14, hit: { x: 60, y: b.y - 50, w: 1800, h: b.height + 100 } }); });
     const ambSpCheck = () => { const k = detailSvg.clientWidth / 1920; if (!k) return; const mid = (detail.scrollTop + detail.clientHeight * .6) / k;
       ambSp.forEach(o => { if (!o.auto && o.top < mid){ o.auto = true; o.play(true); setTimeout(() => o.play(false), 2600); } }); };
@@ -1229,7 +1230,7 @@
     const indicators = [];
     root.querySelectorAll('g[clip-path] > path[fill="white"]').forEach(p => {
       let bb; try { bb = p.getBBox(); } catch(e){ return; }
-      if (bb.y < 5000 || bb.y > 6700 || bb.width > 200 || bb.height > 200) return;
+      if (bb.y < 3543 || bb.y > 5243 || bb.width > 200 || bb.height > 200) return;
       const cp = document.createElementNS(NS, 'clipPath'); cp.id = 'ind' + indicators.length;
       const r = document.createElementNS(NS, 'rect');
       const horiz = bb.width >= bb.height;
@@ -1260,8 +1261,8 @@
     const near = (bb, x, y, w, h) => Math.abs(bb.x - x) < 4 && Math.abs(bb.y - y) < 4 && Math.abs(bb.width - w) < 4 && Math.abs(bb.height - h) < 4;
     const findEl = (sel, x, y, w, h) => [...root.querySelectorAll(sel)].find(n => { try { return near(n.getBBox(), x, y, w, h); } catch(e){ return false; } });
     const COMPARE = [
-      { big:[366.6,9150.8,261.8,318.3], align:'bottom', cards:[ { glyph:[288.9,9734.4,108,150.7], card:[195.3,9664.8,282.24,280.92], name:'Inter' }, { glyph:[604.1,9734.1,109.2,149.8], card:[511.4,9663.8,283.27,281.95], name:'Satoshi' } ] },   // 새 시안 좌표
-      { big:[1271.7,9755.3,303.8,360.9], align:'top',    cards:[ { glyph:[1195.5,10353.9,128.1,160.7], card:[1121.3,10287.2,284.12,282.79], name:'Inter' }, { glyph:[1510.2,10353.3,139.2,157.1], card:[1439.5,10287.6,285.16,283.83], name:'Satoshi' } ] },
+      { big:[366.6,7693.8,261.8,318.3], align:'bottom', cards:[ { glyph:[288.9,8277.4,108,150.7], card:[195.3,8207.8,282.24,280.92], name:'Inter' }, { glyph:[604.1,8277.1,109.2,149.8], card:[511.4,8206.8,283.27,281.95], name:'Satoshi' } ] },   // 새 시안 좌표
+      { big:[1271.7,8298.3,303.8,360.9], align:'top',    cards:[ { glyph:[1195.5,8896.9,128.1,160.7], card:[1121.3,8830.2,284.12,282.79], name:'Inter' }, { glyph:[1510.2,8896.3,139.2,157.1], card:[1439.5,8830.6,285.16,283.83], name:'Satoshi' } ] },
     ];
     const S_RATIO = 307 / 145;   // 큰 카드 : 작은 카드 글자 크기 비율
     const compares = [];
@@ -1373,9 +1374,8 @@
       if (node.tagName === 'rect' && node.getAttribute('fill') === '#1C1C1C') return;   // Anatomy 뒤 회색 띠는 따로 올라오지 않고 제자리에 고정
       let bb; try { bb = node.getBBox(); } catch(e){ return; }
       if (bb.width >= 1880 || bb.height >= 1400 || bb.width * bb.height < 4) return;   // 섹션 배경 등은 그대로
-      if (bb.y > 3400 && bb.y < 4300) return;   // 415 Glyphs 표(670 · 494 · 0 · -170) 구간도 고정
-      if (bb.y > 4950 && bb.y < 6700) return;   // K · y · C 카드 구간은 움직이지 않음
-      if (bb.y > 8650 && bb.y < 10600) return;  // R · Q 비교 구간도 고정 (대신 비교 인터랙션)
+      if (bb.y > 3493 && bb.y < 5243) return;   // K · y · C 카드 구간은 움직이지 않음
+      if (bb.y > 7193 && bb.y < 9143) return;  // R · Q 비교 구간도 고정 (대신 비교 인터랙션)
       const wrap = document.createElementNS(NS, 'g');
       node.parentNode.insertBefore(wrap, node); wrap.appendChild(node);
       wrap._top = bb.y; wrap._off = Math.min(60, 20 + bb.height * .08);
@@ -1398,7 +1398,7 @@
       const top = detail.scrollTop / scale(), bottom = (detail.scrollTop + detail.clientHeight * .92) / scale();
       const mid = (detail.scrollTop + detail.clientHeight * .62) / scale();
       if (anat.length && !canHover && !anatPlayed && anat.top + 120 < mid) playAnatomy();
-      if (compares.length && !comparePlayed && 9300 < mid) playCompare();
+      if (compares.length && !comparePlayed && 7843 < mid) playCompare();
       let k = 0;
       items.forEach(w => {
         if (shown.has(w) || w._top >= bottom) return;
@@ -1450,7 +1450,7 @@
       const fill = (p.getAttribute('fill') || '').toUpperCase();
       if (fill === '#4D4D4D' && bb.width > 1200 && bb.height > 250) drifters.push({ p, bb, amp:70 });                 // Anatomy
       else if (fill === '#333333' && bb.width > 1200 && bb.height > 150) drifters.push({ p, bb, amp:180 });           // Weight Matters ×3
-      else if (fill === 'WHITE' && bb.y > 15100 && bb.y < 15600 && bb.width > 500 && bb.height > 40) drifters.push({ p, bb, amp:45 });   // Hierarchy ×3
+      else if (fill === 'WHITE' && bb.y > 13643 && bb.y < 14143 && bb.width > 500 && bb.height > 40) drifters.push({ p, bb, amp:45 });   // Hierarchy ×3
     });
     drifters.sort((a, b) => a.bb.y - b.bb.y).forEach((d, i) => d.dir = i % 2 ? -1 : 1);
     // Weight Matters 3줄: AMBIT Light ↔ Regular 글자 윤곽을 보간(그 너머는 같은 방향으로 연장)해서 굵기가 끊김 없이 서서히 변함
@@ -1516,7 +1516,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg?v=3', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=1', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=15', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -3010,10 +3010,10 @@
     Object.assign(v.style, { left:`${x / 1920 * 100}%`, top:`${y / H * 100}%`, width:`${w / 1920 * 100}%`, height:`${h / H * 100}%`, background:bg });
     wrap.appendChild(v); return v;
   };
-  const veils = { pyeojin: mkVeil(wrapPy, 40, 40, 1840, 1167, 16834, '#FAFAFA'), bond: mkVeil(wrapBond, 60, 39, 1800, 1132, 43385, '#F7F7F8'), ambit: mkVeil(wrapAmbit, 40, 40, 1840, 1072, 17807, '#151515') };
+  const veils = { pyeojin: mkVeil(wrapPy, 40, 40, 1840, 1167, 16834, '#FAFAFA'), bond: mkVeil(wrapBond, 60, 39, 1800, 1132, 43385, '#F7F7F8'), ambit: mkVeil(wrapAmbit, 40, 40, 1840, 1072, 16350, '#151515') };
   wrapBond.style.setProperty('--oy', (680 / 43385 * 100) + '%');
   wrapPy.style.setProperty('--oy', (680 / 16834 * 100) + '%');
-  wrapAmbit.style.setProperty('--oy', (650 / 17807 * 100) + '%');
+  wrapAmbit.style.setProperty('--oy', (650 / 16350 * 100) + '%');
   function playEntry(wrap, veil){
     wrap.classList.add('enter'); veil.classList.add('on');
     void wrap.offsetWidth;
