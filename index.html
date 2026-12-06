@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="about-in">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{overflow-x:hidden}
   html{scroll-behavior:smooth}
-  body{background:#080808;font-family:"Creato Display","Asta Sans",sans-serif;-webkit-font-smoothing:antialiased;font-synthesis:none}
+  body{background:#FFFFFF;font-family:"Creato Display","Asta Sans",sans-serif;-webkit-font-smoothing:antialiased;font-synthesis:none}
   .layer{position:relative;display:block;width:100%;height:auto}
   #main{aspect-ratio:1920/1080;touch-action:pan-y}
   #proj{aspect-ratio:1920/3377;background:#FFFFFF}
@@ -870,8 +870,8 @@
   // WHO AM I 진입 시 색 반전 (흰 배경 · 검정 글자)
   {
     const ab = $('about'), root = document.documentElement;
-    const chk = () => { const r = ab.getBoundingClientRect();
-      root.classList.toggle('about-in', r.top < innerHeight * .8); };
+    // 검정 상태가 잠깐 보이지 않도록 처음부터 흰 배경·검정 글자로 고정 (요청)
+    const chk = () => { root.classList.add('about-in'); };
     addEventListener('scroll', () => requestAnimationFrame(chk), { passive:true });
     addEventListener('resize', chk); chk();
   }
