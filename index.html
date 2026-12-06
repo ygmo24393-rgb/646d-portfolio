@@ -1473,7 +1473,7 @@
         const b = p.getBBox(), P = b.width + 70;
         const mq = document.createElementNS(NS, 'g'); p.parentNode.insertBefore(mq, p); mq.appendChild(p);
         [-1, 1].forEach(k => { const c = p.cloneNode(true); c.setAttribute('transform', `translate(${(k * P).toFixed(1)} 0)`); mq.appendChild(c); });
-        return { mq, P, dir: i % 2 ? 1 : -1, speed: 14 + i * 5 };
+        return { mq, P, dir: i % 2 ? 1 : -1, speed: 45 + i * 12 };
       });
       let mxT = 0, mx = 0, t0 = performance.now();
       hero.closest('svg').ownerSVGElement && svg.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); if (e.clientY > r.bottom) return; mxT = (e.clientX / innerWidth - .5) * 2; });
@@ -1482,7 +1482,7 @@
         requestAnimationFrame(loop);
         const r = hero.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
         mx += (mxT - mx) * .06; const t = (now - t0) / 1000;
-        rows.forEach((o, i) => { let x = (o.dir * t * o.speed + mx * (i % 2 ? -120 : 120)) % o.P; o.mq.setAttribute('transform', `translate(${x.toFixed(2)} 0)`); });
+        rows.forEach((o, i) => { let x = (o.dir * t * o.speed + mx * (i % 2 ? -260 : 260)) % o.P; o.mq.setAttribute('transform', `translate(${x.toFixed(2)} 0)`); });
       };
       requestAnimationFrame(loop);
       // 첫 화면: 위 여백(창 위 → TYPOGRAPHY ESSAY)과 아래 여백(사진 아래 → 창 아래)을 같게
