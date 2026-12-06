@@ -72,8 +72,14 @@
   #uberApp img{display:block;width:calc(1703 / 1920 * 100%);height:auto;aspect-ratio:1703/771;margin-left:calc(110 / 1920 * 100%)}
   /* UBER 페르소나: 아래 점 버튼을 누르면 두 번째 페르소나 카드가 오른쪽에서 밀려 들어옴 */
   #uPersona{position:absolute;left:0;width:100%;top:calc(10435 / 23788 * 100%);height:calc(1331 / 23788 * 100%);pointer-events:none;overflow:hidden}
-  #uPersona .p2{position:absolute;top:10.5184%;width:90.6250%;height:auto;left:96.2500%;transition:left .9s cubic-bezier(.65,0,.35,1);pointer-events:auto;cursor:pointer}
-  #uPersona.on .p2{left:4.6875%;cursor:default}
+  /* 두 장을 한 줄(track)에 놓고 통째로 왼쪽으로 밀어 넘김 — 첫 카드는 원본 이미지에서 잘라 씀 */
+  #uPersona .cover{position:absolute;left:0;width:100%;top:8.2645%;height:81.1420%;background:#F7F9FC}
+  #uPersona .track{position:absolute;inset:0;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+  #uPersona.on .track{transform:translateX(-91.5625%)}
+  #uPersona .p1{position:absolute;left:4.6875%;top:10.5184%;width:90.6250%;aspect-ratio:1740/1000;overflow:hidden}
+  #uPersona .p1 img{position:absolute;left:-5.1724%;top:-1057.5000%;width:110.3448%;height:auto;aspect-ratio:1920/31747;max-width:none}
+  #uPersona .p2{position:absolute;top:10.5184%;width:90.6250%;height:auto;left:96.2500%;pointer-events:auto;cursor:pointer}
+  #uPersona .p1{pointer-events:auto;cursor:pointer}
   #uPersona .dots{position:absolute;left:45.8333%;top:91.9609%;width:8.3333%;height:2.5545%;background:#F7F9FC;pointer-events:auto;cursor:pointer}
   #uPersona .dots i{position:absolute;top:17.647%;height:64.706%;border-radius:999px;transition:left .6s cubic-bezier(.65,0,.35,1),background-color .4s}
   #uPersona .dots .d{width:13.750%;left:10.625%;background:#3B404C}
@@ -316,7 +322,7 @@
   </div>
   <div class="dwrap" id="wrapUber" hidden>
     <div class="ucut a"><img class="uimg" alt="UBER — 프로젝트 상세" decoding="async">
-      <div id="uPersona"><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
+      <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img class="uimg1" alt="" decoding="async"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
     </div>
     <div id="uberApp"><img alt="UBER — UI 구성요소" decoding="async" data-src="uber-app.svg"></div>
     <div class="ucut b"><img class="uimg" alt="" decoding="async"></div>
@@ -1464,7 +1470,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=8', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=3', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=8', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=4', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -1473,6 +1479,7 @@
     dots.addEventListener('click', toggle);
     dots.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     p2.addEventListener('click', () => box.classList.add('on'));
+    box.querySelector('.p1').addEventListener('click', () => box.classList.remove('on'));
   }
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
@@ -2961,7 +2968,7 @@
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : d.hash === 'bbegi' ? '#FFFFFF' : d.hash === 'uber' ? '#000000' : '#151515'; ft.style.color = d.hash === 'bbegi' ? '#000' : '';   // 페이지 끝 배경색
     if (d.img){ if (!bondImg.getAttribute('src')) bondImg.setAttribute('src', d.src); bondReset(); requestAnimationFrame(fitBondHero); setTimeout(bondCheck, 450); setTimeout(bondGridFix, 60); setTimeout(bondGridFix, 1200); }
     else if (d.hash === 'bbegi'){ if (!ppgImg.getAttribute('src')) ppgImg.setAttribute('src', d.src); }
-    else if (d.hash === 'uber'){ uberImgs.forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
+    else if (d.hash === 'uber'){ [...uberImgs, wrapUber.querySelector('.uimg1')].forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
     else if (d.hash === 'pyeojin'){ if (window.__pyPending){ const f = window.__pyPending; window.__pyPending = null; f(); } pyReset(); loadPy(); requestAnimationFrame(fitPy); setTimeout(pyCheck, 450); }
     else { if (window.__ambitPending){ const f = window.__ambitPending; window.__ambitPending = null; f(); } loadDetail(d.src); requestAnimationFrame(() => window.__fitAmbitHero && window.__fitAmbitHero()); }
     lastScroll = scrollY;
