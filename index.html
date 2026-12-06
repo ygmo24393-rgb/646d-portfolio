@@ -359,7 +359,7 @@
     <div id="pySvg" role="img" aria-label="PYEOJIN GOTHIC (KR) — 프로젝트 상세"></div>
   </div>
   <div class="dwrap" id="wrapPpg" hidden>
-    <img id="ppgHero" src="bbegi-hero.webp?v=3" alt="BBEGI — ICON DESIGN" decoding="async">
+    <img id="ppgHero" src="bbegi-hero.webp?v=4" alt="BBEGI — ICON DESIGN" decoding="async">
     <div id="ppgNew"><img class="ppgPart" src="bbegi/p0.webp?v=1" alt="BBEGI(빼기) — 프로젝트 상세" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p1.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p2.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p3.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/3000"><img class="ppgPart" src="bbegi/p4.webp?v=1" alt="" decoding="async" loading="lazy" style="aspect-ratio:1920/1455"></div>
   </div>
   <div class="dwrap" id="wrapUber" hidden>
@@ -1391,10 +1391,31 @@
       svg.addEventListener('pointerleave', () => setAnat(false));
       anat.hoverMove = onMove;
     }
+    // 0-2) WEIGHT 목록(Thin~Black Italic): 줄마다 낱말이 아래에서 위로 차례로 떠오름 (마스크 안에서)
+    const wtSkip = new Set(), wtRows = [];
+    {
+      const ws = [...root.children].filter(n => n.tagName === 'path').map(n => { let b; try { b = n.getBBox(); } catch(e){ return null; } return { n, b }; })
+        .filter(o => o && o.b.y > 6140 && o.b.y < 6760 && o.b.height < 90);
+      ws.sort((p, q) => (Math.round(p.b.y / 60) - Math.round(q.b.y / 60)) || (p.b.x - q.b.x));
+      ws.forEach((o, i) => {
+        wtSkip.add(o.n);
+        const cp = document.createElementNS(NS, 'clipPath'); cp.id = 'wt' + i;
+        const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', o.b.x - 10); r.setAttribute('y', o.b.y - 12); r.setAttribute('width', o.b.width + 20); r.setAttribute('height', o.b.height + 36);
+        cp.appendChild(r); (svg.querySelector('defs') || svg).appendChild(cp);
+        const outer = document.createElementNS(NS, 'g'); outer.setAttribute('clip-path', `url(#wt${i})`);
+        const inner = document.createElementNS(NS, 'g'); o.n.parentNode.insertBefore(outer, o.n); outer.appendChild(inner); inner.appendChild(o.n);
+        inner.style.transform = `translateY(${(o.b.height + 30).toFixed(0)}px)`; inner.style.opacity = 0;
+        inner.style.transition = 'transform 1s cubic-bezier(.2,.7,.2,1), opacity .6s ease';
+        inner.style.transitionDelay = `${i * 55}ms`;
+        wtSkip.add(outer); wtRows.push(inner);
+      });
+    }
+    let wtPlayed = false;
+    const playWeights = () => { wtPlayed = true; wtRows.forEach(g => { g.style.transform = 'none'; g.style.opacity = 1; }); };
     // 1) 요소가 화면에 들어오면 아래에서 살짝 올라오며 나타남 (배경 면은 제외)
     const items = [];
     [...root.children].forEach(node => {
-      if (node.tagName === 'defs' || node === anat.grp) return;
+      if (node.tagName === 'defs' || node === anat.grp || wtSkip.has(node)) return;
       if (node.tagName === 'rect' && node.getAttribute('fill') === '#1C1C1C') return;   // Anatomy 뒤 회색 띠는 따로 올라오지 않고 제자리에 고정
       let bb; try { bb = node.getBBox(); } catch(e){ return; }
       if (bb.width >= 1880 || bb.height >= 1400 || bb.width * bb.height < 4) return;   // 섹션 배경 등은 그대로
@@ -1422,6 +1443,7 @@
       const top = detail.scrollTop / scale(), bottom = (detail.scrollTop + detail.clientHeight * .92) / scale();
       const mid = (detail.scrollTop + detail.clientHeight * .62) / scale();
       if (anat.length && !canHover && !anatPlayed && anat.top + 120 < mid) playAnatomy();
+      if (wtRows.length && !wtPlayed && 6300 < mid) playWeights();
       if (compares.length && !comparePlayed && 7843 < mid) playCompare();
       let k = 0;
       items.forEach(w => {
