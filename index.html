@@ -484,8 +484,8 @@
      탭을 누르면 점이 포물선을 그리며 톡 튀어 새 탭 앞에 내려앉고, 해당 카드만 남아 빈칸 없이 앞으로 모임 */
   {
     const svg = $('proj'), NS = 'http://www.w3.org/2000/svg', box = $('ftabs');
-    const CAT = { card1:'UIUX', card2:'UIUX', card3:'BX', card4:'WEB', card5:'WEB', card6:'BX' };   // 프로젝트별 카테고리 — 여기만 고치면 됨
-    const TABS = ['ALL', 'WEB', 'UIUX', 'BX'], X0 = 1125, GAP = 46, BASE = 576.5, FS = 21;
+    const CAT = { card1:'UIUX', card2:'UIUX', card3:'UIUX', card4:'WEB', card5:'WEB', card6:'BX' };   // 프로젝트별 카테고리 — 여기만 고치면 됨
+    const TABS = ['ALL', 'WEB', 'UIUX', 'BX'], X0 = 1125, GAP = 52, BASE = 578, FS = 26;
     const tabs = []; let x = X0;
     TABS.forEach(name => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tab'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', name);
