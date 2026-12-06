@@ -114,7 +114,7 @@
   #wrapBond .wipe{position:absolute;transform-origin:50% 0;will-change:transform;pointer-events:none}
   #detailSvg{width:100%;aspect-ratio:1920/17807;background:#151515}
   #detailSvg > svg{display:block;width:100%;height:auto}
-  #pySvg{width:100%;aspect-ratio:1920/16220;background:#FAFAFA}
+  #pySvg{width:100%;aspect-ratio:1920/16834;background:#FAFAFA}
   #pySvg > svg{display:block;width:100%;height:auto}
   #glyphBig{position:absolute;left:calc(40/1920*100%);top:calc(3497.66/17807*100%);width:calc(755/1920*100%);height:calc(709.68/17807*100%);pointer-events:none;overflow:hidden}
   #bigPath{transition:opacity .25s ease}
@@ -1539,7 +1539,7 @@
   let pyLoaded = null, pyItems = [];
   function loadPy(){
     if (pyLoaded) return pyLoaded;
-    pyLoaded = fetch('pyeojin-g2.svg?v=4').then(r => r.text()).then(txt => {
+    pyLoaded = fetch('pyeojin-g2.svg?v=5').then(r => r.text()).then(txt => {
       pySvg.innerHTML = txt;
       const svg = pySvg.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
       if (wrapPy.hidden) window.__pyPending = () => setupPy(svg); else setupPy(svg);
@@ -1653,16 +1653,16 @@
 
     // 0) LETTER SPACING(-1% · -2% · -3%): 음절 사이 자간을 보라 네모로 보여줌
     const LINES = [[4, 4, 3, 3, 3, 2], [1, 3, 3, 2, 3, 3, 3]];
-    const pySp = all('path[fill="#454545"]').filter(p => { const b = bbOf(p); return b && b.y > 10100 && b.y < 10700 && b.width > 600; })
+    const pySp = all('path[fill="#454545"]').filter(p => { const b = bbOf(p); return b && b.y > 10714 && b.y < 11314 && b.width > 600; })
       .map(p => { const b = bbOf(p); return spacingFX(p, { color: PUR, alpha: .55, minW: 6, space: 9, lines: LINES, hit: { x: 60, y: b.y - 40, w: 1800, h: b.height + 80 } }); });
     const pySpCheck = () => { const k = pySvg.clientWidth / 1920; if (!k) return; const mid = (detail.scrollTop + detail.clientHeight * .6) / k;
       pySp.forEach(o => { if (!o.auto && o.top < mid){ o.auto = true; o.play(true); setTimeout(() => o.play(false), 2600); } }); };
     detail.addEventListener('scroll', () => { if (!wrapPy.hidden) requestAnimationFrame(pySpCheck); }, { passive:true });
 
     // 1) 비교(나 · 쾌 · 퍼): 펴진고딕 카드에 마우스를 올리면 프리텐다드 윤곽이 보라 선으로 겹쳐 그려짐
-    const glyphs = all('path').map(n => ({ n, b: bbOf(n) })).filter(o => o.b && o.b.y > 7600 && o.b.y < 9100 && o.b.height > 200 && o.b.height < 300);
+    const glyphs = all('path').map(n => ({ n, b: bbOf(n) })).filter(o => o.b && o.b.y > 7600 && o.b.y < 9700 && o.b.height > 200 && o.b.height < 300);
     const rows = {};
-    cardRects.filter(o => o.b.y > 7600 && o.b.y < 8700 && o.b.width > 400 && o.b.width < 440).forEach(o => { (rows[Math.round(o.b.y / 10)] = rows[Math.round(o.b.y / 10)] || []).push(o); });
+    cardRects.filter(o => o.b.y > 7600 && o.b.y < 9250 && o.b.width > 400 && o.b.width < 440).forEach(o => { (rows[Math.round(o.b.y / 10)] = rows[Math.round(o.b.y / 10)] || []).push(o); });
     Object.values(rows).forEach(pair => {
       if (pair.length !== 2) return;
       pair.sort((a, b) => a.b.x - b.b.x);
@@ -1702,7 +1702,7 @@
 
     // 3) 스크롤: 첫 사진 살짝 확대→제자리 / LINE HEIGHT 카드들 서로 다른 속도 / 큰 '가나다' 옆으로 흐름
     const hero = svg.querySelector('#pyHeroImg');
-    const lhCards = all('rect[fill="#FAFAFA"]').map(r => ({ r, b: bbOf(r) })).filter(o => o.b && o.b.y > 11500 && o.b.y < 12100 && o.b.width > 400 && o.b.width < 450);
+    const lhCards = all('rect[fill="#FAFAFA"]').map(r => ({ r, b: bbOf(r) })).filter(o => o.b && o.b.y > 12114 && o.b.y < 12714 && o.b.width > 400 && o.b.width < 450);
     const lhParts = lhCards.sort((a, b) => a.b.x - b.b.x).map((c, i) => {
       const paths = all('path').filter(p => { const b = bbOf(p); return b && b.x >= c.b.x && b.x + b.width <= c.b.x + c.b.width && b.y >= c.b.y && b.y + b.height <= c.b.y + c.b.height; });
       const els = [c.r, ...paths];
@@ -1739,7 +1739,7 @@
       }
       return { els, cy: c.b.y + c.b.height / 2, f: [.10, -.06, .14, -.03][i % 4] };
     });
-    const big = all('path[fill="white"]').map(n => ({ n, b: bbOf(n) })).find(o => o.b && o.b.y > 13000 && o.b.width > 1200 && o.b.height > 400);
+    const big = all('path[fill="white"]').map(n => ({ n, b: bbOf(n) })).find(o => o.b && o.b.y > 13614 && o.b.width > 1200 && o.b.height > 400);
     const setT = (el, t) => { const base = el.dataset.t0 !== undefined ? el.dataset.t0 : (el.dataset.t0 = el.getAttribute('transform') || ''); el.setAttribute('transform', (base + ' ' + t).trim()); };
     pyScrollFX = () => {
       const k = pySvg.clientWidth / 1920; if (!k) return;
@@ -3002,9 +3002,9 @@
     Object.assign(v.style, { left:`${x / 1920 * 100}%`, top:`${y / H * 100}%`, width:`${w / 1920 * 100}%`, height:`${h / H * 100}%`, background:bg });
     wrap.appendChild(v); return v;
   };
-  const veils = { pyeojin: mkVeil(wrapPy, 40, 40, 1840, 1167, 16220, '#FAFAFA'), bond: mkVeil(wrapBond, 60, 39, 1800, 1132, 43385, '#F7F7F8'), ambit: mkVeil(wrapAmbit, 40, 40, 1840, 1072, 17807, '#151515') };
+  const veils = { pyeojin: mkVeil(wrapPy, 40, 40, 1840, 1167, 16834, '#FAFAFA'), bond: mkVeil(wrapBond, 60, 39, 1800, 1132, 43385, '#F7F7F8'), ambit: mkVeil(wrapAmbit, 40, 40, 1840, 1072, 17807, '#151515') };
   wrapBond.style.setProperty('--oy', (680 / 43385 * 100) + '%');
-  wrapPy.style.setProperty('--oy', (680 / 16220 * 100) + '%');
+  wrapPy.style.setProperty('--oy', (680 / 16834 * 100) + '%');
   wrapAmbit.style.setProperty('--oy', (650 / 17807 * 100) + '%');
   function playEntry(wrap, veil){
     wrap.classList.add('enter'); veil.classList.add('on');
