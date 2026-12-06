@@ -88,6 +88,9 @@
   #uGoal .gr:nth-child(3){top:calc(522 / 781 * 100%)}
   #uGoal .gr:nth-child(3) .gi{transition-delay:0.36s}
   #uGoal .gr:nth-child(3) img{top:calc(-13712 / 256 * 100%)}
+  /* UBER 소개문: 다른 상세와 같은 20px (원본 18px 문장을 20/18배로 키운 것과 같은 크기·자간·줄간격) */
+  #uIntro{position:absolute;left:calc(815 / 1920 * 100%);top:calc(1556 / 15020 * 100%);width:calc(975 / 1920 * 100%);margin:0;
+    font:400 calc(20 / 1920 * 100vw)/1.89 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em;color:#010101;word-break:keep-all}
   /* UBER 페르소나: 아래 점 버튼을 누르면 두 번째 페르소나 카드가 오른쪽에서 밀려 들어옴 */
   #uPersona{position:absolute;left:0;width:100%;top:calc(10435 / 15020 * 100%);height:calc(1331 / 15020 * 100%);pointer-events:none;overflow:hidden}
   /* 두 장을 한 줄(track)에 놓고 통째로 왼쪽으로 밀어 넘김 — 첫 카드는 원본 이미지에서 잘라 씀 */
@@ -339,6 +342,7 @@
   </div>
   <div class="dwrap" id="wrapUber" hidden>
     <div class="ucut a"><img class="uimg" alt="UBER — 프로젝트 상세" decoding="async">
+      <p id="uIntro">이동 과정에서 사용자가 겪는 혼란을 줄이고, 더 명확하고 편리한 호출 경험을 제공하기 위해 Uber 택시 앱을 리디자인했습니다. 목적지 설정부터 호출과 배차, 이동 경로 확인, 결제까지 이어지는 전체 흐름을 살펴보고, 각 단계에서 필요한 정보를 쉽게 파악할 수 있도록 화면과 인터랙션을 설계했습니다.</p>
       <div id="uGoal"><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div></div>
       <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img class="uimg1" alt="" decoding="async"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
     </div>
@@ -1507,7 +1511,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=8', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=11', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg?v=2', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=9', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=12', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -1531,7 +1535,7 @@
   let pyLoaded = null, pyItems = [];
   function loadPy(){
     if (pyLoaded) return pyLoaded;
-    pyLoaded = fetch('pyeojin-g2.svg?v=2').then(r => r.text()).then(txt => {
+    pyLoaded = fetch('pyeojin-g2.svg?v=3').then(r => r.text()).then(txt => {
       pySvg.innerHTML = txt;
       const svg = pySvg.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
       if (wrapPy.hidden) window.__pyPending = () => setupPy(svg); else setupPy(svg);
