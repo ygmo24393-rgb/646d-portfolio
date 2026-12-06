@@ -62,7 +62,24 @@
   #ppgHero{display:block;width:100%;height:auto;aspect-ratio:1920/1760;background:#fff}
   #ppgCut{position:relative;width:100%;aspect-ratio:1920/13280;overflow:hidden;background:#fff}   /* 원래 파란 표지(0~1880)와 마지막 THANKS(15160~)는 잘라냄 */
   #ppgImg{position:absolute;left:0;top:calc(-1880 / 13280 * 100%);display:block;width:100%;height:auto;aspect-ratio:1920/16013}
-  #uberImg{display:block;width:100%;height:auto;aspect-ratio:1920/31747;background:#F7F9FC}
+  /* UBER 상세: 원본 이미지를 두 조각으로 나눠 APP SERVICE 아래에 UI 구성요소(uber-app.svg)를 끼워 넣음 */
+  #wrapUber .ucut{position:relative;width:100%;overflow:hidden;background:#F7F9FC}
+  #wrapUber .ucut.a{aspect-ratio:1920/23788}
+  #wrapUber .ucut.b{aspect-ratio:1920/7959}
+  #wrapUber .uimg{position:absolute;left:0;top:0;display:block;width:100%;height:auto;aspect-ratio:1920/31747}
+  #wrapUber .ucut.b .uimg{top:calc(-23788 / 7959 * 100%)}
+  #uberApp{background:#F7F9FC;padding:calc(60 / 1920 * 100%) 0;line-height:0}
+  #uberApp img{display:block;width:calc(1703 / 1920 * 100%);height:auto;aspect-ratio:1703/771;margin-left:calc(110 / 1920 * 100%)}
+  /* UBER 페르소나: 아래 점 버튼을 누르면 두 번째 페르소나 카드가 오른쪽에서 밀려 들어옴 */
+  #uPersona{position:absolute;left:0;width:100%;top:calc(10435 / 23788 * 100%);height:calc(1331 / 23788 * 100%);pointer-events:none;overflow:hidden}
+  #uPersona .p2{position:absolute;top:10.5184%;width:90.6250%;height:auto;left:96.2500%;transition:left .9s cubic-bezier(.65,0,.35,1);pointer-events:auto;cursor:pointer}
+  #uPersona.on .p2{left:4.6875%;cursor:default}
+  #uPersona .dots{position:absolute;left:45.8333%;top:91.9609%;width:8.3333%;height:2.5545%;background:#F7F9FC;pointer-events:auto;cursor:pointer}
+  #uPersona .dots i{position:absolute;top:17.647%;height:64.706%;border-radius:999px;transition:left .6s cubic-bezier(.65,0,.35,1),background-color .4s}
+  #uPersona .dots .d{width:13.750%;left:10.625%;background:#3B404C}
+  #uPersona .dots .l{width:52.500%;left:36.875%;background:#BABEC9}
+  #uPersona.on .dots .l{left:10.625%}
+  #uPersona.on .dots .d{left:75.625%}
   #bondImg{display:block;width:100%;height:auto;aspect-ratio:1920/43535;background:#0C0C10}
   #proj #card2,#proj #card3,#proj #card5,#proj #card6{cursor:pointer}
   /* 영상의 어두운 배경을 섹션 배경에 녹임: 'lighten'은 더 밝은 쪽만 보여서, 브라우저마다 영상 색이 달라도 경계가 생기지 않음 */
@@ -235,7 +252,7 @@
 <g class="rv" data-d="0"><circle cx="57" cy="196" r="16" fill="#080808"/></g>
 <g class="rv" data-d="80"><text x="350" y="215" font-size="56" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif;font-style:italic" letter-spacing="-1.7" stroke="#080808" stroke-width="1.1" stroke-linejoin="round">WHO AM I-</text></g>
 <g class="rv" data-d="140"></g>
-<g class="rv" data-d="200"><rect x="40" y="256" width="1840" height="1" fill="#080808"/><text x="40" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">PORTFOLIO © 2026</text><text x="350" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">04 03 2025</text><text x="970" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">09 12 2026  +</text><text x="1280" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">DAY 646</text></g>
+<g class="rv" data-d="200"><rect x="40" y="256" width="1840" height="1" fill="#080808"/><text x="350" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">04 03 2025</text><text x="970" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">09 12 2026  +</text><text x="1280" y="294" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">DAY 646</text></g>
 <g class="rv" data-d="260"><text x="350" y="444" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif" letter-spacing="-0.3">안녕하세요! 나만의 판단 기준을 만들어 가는 디자이너</text><text x="350" y="478" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif" letter-spacing="-0.3">양유빈입니다. 디자인을 시작한 지 646일 동안 시안을</text><text x="350" y="512" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif" letter-spacing="-0.3">비교하고 피드백을 반영해 기준을 쌓았습니다. 배움을 다음</text><text x="350" y="546" font-size="19" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif" letter-spacing="-0.3">작업에 적용하며 더 나은 선택을 고민합니다.</text><text x="350" y="604" font-size="15" text-anchor="start" fill="#A3A3A3" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">Hi, I’m Yubeen Yang, A Designer Shaping My Own Point Of View.</text><text x="350" y="630" font-size="15" text-anchor="start" fill="#A3A3A3" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">Over 646 Days, I’ve Refined My Approach By Comparing Concepts</text><text x="350" y="656" font-size="15" text-anchor="start" fill="#A3A3A3" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">And Applying Feedback. I Bring What I Learn To Each New Project.</text></g>
 <g class="rv" data-d="320"><text x="970" y="444" font-size="21" text-anchor="start" fill="#A3A3A3" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">education .</text><text x="1280" y="444" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">2024.02</text><text x="1435" y="444" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif">인천세원고등학교 졸업</text><text x="1280" y="484" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">2027.02</text><text x="1435" y="484" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif">계원예술대학교 전문학사 졸업 예정</text></g>
 <g class="rv" data-d="380"><rect x="970" y="550" width="910" height="1" fill="#D9D9D9"/><text x="970" y="588" font-size="21" text-anchor="start" fill="#A3A3A3" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">awards .</text><text x="1280" y="588" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">2026.09</text><text x="1435" y="588" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif">제 32회 커뮤니케이션 디자인 국제 공모전 우수상</text><text x="1280" y="628" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Creato Display','Pretendard Variable',Pretendard,sans-serif">2026.11</text><text x="1435" y="628" font-size="18" text-anchor="start" fill="#080808" style="font-family:'Pretendard Variable',Pretendard,sans-serif">제 33회 계원조형예술제 학과 최우수상 &amp; 공로상</text></g>
@@ -299,7 +316,11 @@
     <div id="ppgCut"><img id="ppgImg" alt="BBEGI(빼기) — 프로젝트 상세" decoding="async"></div>
   </div>
   <div class="dwrap" id="wrapUber" hidden>
-    <img id="uberImg" alt="UBER — 프로젝트 상세" decoding="async">
+    <div class="ucut a"><img class="uimg" alt="UBER — 프로젝트 상세" decoding="async">
+      <div id="uPersona"><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
+    </div>
+    <div id="uberApp"><img alt="UBER — UI 구성요소" decoding="async" data-src="uber-app.svg"></div>
+    <div class="ucut b"><img class="uimg" alt="" decoding="async"></div>
   </div>
   <div class="dwrap" id="wrapBond" hidden>
     <img id="bondImg" alt="BON-D — 프로젝트 상세" decoding="async">
@@ -1446,7 +1467,14 @@
   }
   const DETAILS = { 4: { hash:'ambit', src:'ambit-v3.svg', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=8', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=2', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
-  const wrapUber = document.getElementById('wrapUber'), uberImg = document.getElementById('uberImg');
+  const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg')];
+  {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
+    const box = document.getElementById('uPersona'), dots = box.querySelector('.dots'), p2 = box.querySelector('.p2');
+    const toggle = () => box.classList.toggle('on');
+    dots.addEventListener('click', toggle);
+    dots.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    p2.addEventListener('click', () => box.classList.add('on'));
+  }
   const wrapAmbit = $('wrapAmbit'), wrapBond = $('wrapBond'), bondImg = $('bondImg'), wrapPy = $('wrapPy'), pySvg = $('pySvg');
 
   /* ───────── PYEOJIN GOTHIC 상세 ───────── */
@@ -2934,7 +2962,7 @@
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : d.hash === 'bbegi' ? '#FFFFFF' : d.hash === 'uber' ? '#000000' : '#151515'; ft.style.color = d.hash === 'bbegi' ? '#000' : '';   // 페이지 끝 배경색
     if (d.img){ if (!bondImg.getAttribute('src')) bondImg.setAttribute('src', d.src); bondReset(); requestAnimationFrame(fitBondHero); setTimeout(bondCheck, 450); setTimeout(bondGridFix, 60); setTimeout(bondGridFix, 1200); }
     else if (d.hash === 'bbegi'){ if (!ppgImg.getAttribute('src')) ppgImg.setAttribute('src', d.src); }
-    else if (d.hash === 'uber'){ if (!uberImg.getAttribute('src')) uberImg.setAttribute('src', d.src); }
+    else if (d.hash === 'uber'){ uberImgs.forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
     else if (d.hash === 'pyeojin'){ if (window.__pyPending){ const f = window.__pyPending; window.__pyPending = null; f(); } pyReset(); loadPy(); requestAnimationFrame(fitPy); setTimeout(pyCheck, 450); }
     else { if (window.__ambitPending){ const f = window.__ambitPending; window.__ambitPending = null; f(); } loadDetail(d.src); requestAnimationFrame(() => window.__fitAmbitHero && window.__fitAmbitHero()); }
     lastScroll = scrollY;
