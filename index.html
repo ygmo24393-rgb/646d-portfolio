@@ -66,6 +66,7 @@
   /* UBER 상세: 원본 이미지를 두 조각으로 나눠 APP SERVICE 아래에 UI 구성요소(uber-app.svg)를 끼워 넣음 */
   #wrapUber .ucut{position:relative;width:100%;overflow:hidden;background:#F7F9FC}
   #wrapUber .ucut.a{aspect-ratio:1920/15020}
+  #uHeroNew{position:absolute;left:calc(40 / 1920 * 100%);top:calc(40 / 15020 * 100%);width:calc(1840 / 1920 * 100%);height:calc(1072 / 15020 * 100%);object-fit:cover;border-radius:calc(30 / 1920 * 100vw);pointer-events:none;z-index:1}   /* 새 첫 화면 */
   /* 무드보드(15020~16420)는 잘라냄 (요청) */
   #wrapUber .ucut.a2{aspect-ratio:1920/7368}
   #wrapUber .ucut.a2 .uimg{top:calc(-16420 / 7368 * 100%)}
@@ -137,6 +138,7 @@
   #detailClose.amb{left:calc(85 / 1920 * 100vw);top:calc(82 / 1920 * 100vw)}   /* AMBIT 새 시안: 첫 사진 안 왼쪽 위 */
   #detailClose .ar{display:block;transition:transform .3s ease}
   #detailClose.on{opacity:1;pointer-events:auto}
+  #detailClose.wh{mix-blend-mode:normal}   /* 파란 첫 화면(본디·우버)에서는 반전 없이 흰색 */
   #detailClose.py{top:calc(100 / 1920 * 100vw)}   /* 펴진고딕은 첫 사진이 더 위에서 시작 → 머리글과 사진 사이 가운데 */
   #detailClose.on.hide{opacity:0;pointer-events:none;transition-delay:0s}
   #detailClose:hover .ar{transform:translateX(-4px)}
@@ -365,6 +367,7 @@
   </div>
   <div class="dwrap" id="wrapUber" hidden>
     <div class="ucut a"><img class="uimg" alt="UBER — 프로젝트 상세" decoding="async">
+      <img id="uHeroNew" src="hero/uber.webp?v=1" alt="" decoding="async">
       <p id="uIntro">이동 과정에서 사용자가 겪는 혼란을 줄이고, 더 명확하고 편리한 호출 경험을 제공하기 위해 Uber 택시 앱을 리디자인했습니다. 목적지 설정부터 호출과 배차, 이동 경로 확인, 결제까지 이어지는 전체 흐름을 살펴보고, 각 단계에서 필요한 정보를 쉽게 파악할 수 있도록 화면과 인터랙션을 설계했습니다.</p>
       <div id="uGoal"><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div></div>
       <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img class="uimg1" alt="" decoding="async"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
@@ -3100,7 +3103,8 @@
   }
   function openDetail(key){
     const d = Object.values(DETAILS).find(x => x.hash === key); if (!d) return;
-    detailClose.classList.toggle('amb', ['ambit','bond','pyeojin','uber','bbegi'].includes(d.hash));   // 첫 사진 안 왼쪽 위 (세 상세 공통)
+    detailClose.classList.toggle('amb', ['ambit','bond','pyeojin','uber','bbegi'].includes(d.hash));
+    detailClose.classList.toggle('wh', ['bond','uber'].includes(d.hash));   // 첫 사진 안 왼쪽 위 (세 상세 공통)
     wrapAmbit.hidden = d.hash !== 'ambit'; wrapBond.hidden = d.hash !== 'bond'; wrapPy.hidden = d.hash !== 'pyeojin'; wrapPpg.hidden = d.hash !== 'bbegi'; wrapUber.hidden = d.hash !== 'uber';
     detail.style.background = d.bg;
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : (d.hash === 'bbegi' || d.hash === 'uber') ? '#FFFFFF' : '#151515'; ft.style.color = (d.hash === 'bbegi' || d.hash === 'uber') ? '#000' : '';   // 페이지 끝 배경색
