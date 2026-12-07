@@ -633,14 +633,14 @@
     TABS.forEach(name => {
       const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tab'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', name);
       const t = document.createElementNS(NS, 'text'); t.textContent = name.toLowerCase();
-      t.setAttribute('x', x + 18); t.setAttribute('y', BASE); t.setAttribute('font-size', FS); t.setAttribute('style', 'font-family:"Creato Display",sans-serif');
+      t.setAttribute('x', x + 26);   /* 점과 글자 사이 조금 넓게 */ t.setAttribute('y', BASE); t.setAttribute('font-size', FS); t.setAttribute('style', 'font-family:"Creato Display",sans-serif');
       const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('fill', 'transparent'); hit.setAttribute('y', BASE - 30); hit.setAttribute('height', 44);
       g.appendChild(hit); g.appendChild(t); box.appendChild(g);
       const w = t.getComputedTextLength ? t.getComputedTextLength() : FS * name.length * .62;
       hit.setAttribute('x', x - 6); hit.setAttribute('width', w + 30);
-      tabs.push({ name, g, dx: x + 6 }); x += 18 + w + GAP;
+      tabs.push({ name, g, dx: x + 6 }); x += 26 + w + GAP;
     });
-    const dot = document.createElementNS(NS, 'ellipse'); dot.setAttribute('fill', '#080808'); dot.setAttribute('rx', 7); dot.setAttribute('ry', 7);
+    const dot = document.createElementNS(NS, 'ellipse'); dot.setAttribute('fill', '#080808'); dot.setAttribute('rx', 6); dot.setAttribute('ry', 6);
     const DY = BASE - FS * .36; dot.setAttribute('cx', tabs[0].dx); dot.setAttribute('cy', DY); box.appendChild(dot);
     // 카드 자리: 카드마다 한 겹 더 감싸서(slot) 위치 이동만 맡김
     const outer = svg.querySelector('#card1').closest('g[transform^="translate(0 -320)"]');
@@ -669,9 +669,9 @@
         dot.setAttribute('cy', (DY - H * up).toFixed(2));
         // 날아가는 동안 살짝 길쭉해지고, 내려앉을 때 한 번 납작해짐
         const land = t > .86 ? Math.sin((t - .86) / .14 * Math.PI) : 0;
-        dot.setAttribute('rx', (7 * (1 - .12 * up + .28 * land)).toFixed(2));
-        dot.setAttribute('ry', (7 * (1 + .3 * up - .28 * land)).toFixed(2));
-        if (t < 1) requestAnimationFrame(f); else { dot.setAttribute('rx', 7); dot.setAttribute('ry', 7); }
+        dot.setAttribute('rx', (6 * (1 - .12 * up + .28 * land)).toFixed(2));
+        dot.setAttribute('ry', (6 * (1 + .3 * up - .28 * land)).toFixed(2));
+        if (t < 1) requestAnimationFrame(f); else { dot.setAttribute('rx', 6); dot.setAttribute('ry', 6); }
       };
       requestAnimationFrame(f);
     };
