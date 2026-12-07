@@ -66,6 +66,9 @@
   /* UBER 상세: 원본 이미지를 두 조각으로 나눠 APP SERVICE 아래에 UI 구성요소(uber-app.svg)를 끼워 넣음 */
   #wrapUber .ucut{position:relative;width:100%;overflow:hidden;background:#F7F9FC}
   #wrapUber .ucut.a{aspect-ratio:1920/15020}
+  #uPhones{position:absolute;left:calc(584.5 / 1920 * 100%);top:calc(141 / 15020 * 100%);width:calc(741 / 1920 * 100%);height:auto;aspect-ratio:1482/1671;pointer-events:none;z-index:2;
+            animation:uFloat 5.6s ease-in-out infinite;will-change:transform}   /* 아이폰 두 대가 계속 둥둥 떠 있음 */
+  @keyframes uFloat{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-2.4%,0) rotate(-.8deg)}}
   #uHeroNew{position:absolute;left:calc(40 / 1920 * 100%);top:calc(40 / 15020 * 100%);width:calc(1840 / 1920 * 100%);height:calc(1072 / 15020 * 100%);object-fit:cover;border-radius:calc(30 / 1920 * 100vw);pointer-events:none;z-index:1}   /* 새 첫 화면 */
   /* 무드보드(15020~16420)는 잘라냄 (요청) */
   #wrapUber .ucut.a2{aspect-ratio:1920/7368}
@@ -367,7 +370,8 @@
   </div>
   <div class="dwrap" id="wrapUber" hidden>
     <div class="ucut a"><img class="uimg" alt="UBER — 프로젝트 상세" decoding="async">
-      <img id="uHeroNew" src="hero/uber.webp?v=1" alt="" decoding="async">
+      <img id="uHeroNew" src="hero/uber.webp?v=2" alt="" decoding="async">
+      <img id="uPhones" src="hero/uber-phones.webp?v=1" alt="" decoding="async">
       <p id="uIntro">이동 과정에서 사용자가 겪는 혼란을 줄이고, 더 명확하고 편리한 호출 경험을 제공하기 위해 Uber 택시 앱을 리디자인했습니다. 목적지 설정부터 호출과 배차, 이동 경로 확인, 결제까지 이어지는 전체 흐름을 살펴보고, 각 단계에서 필요한 정보를 쉽게 파악할 수 있도록 화면과 인터랙션을 설계했습니다.</p>
       <div id="uGoal"><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div></div>
       <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img class="uimg1" alt="" decoding="async"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
