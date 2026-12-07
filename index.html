@@ -107,11 +107,12 @@
   #uPersona .p2{position:absolute;top:10.3947%;width:98.0882%;height:auto;left:98.2475%;pointer-events:auto;cursor:pointer}
   #uPersona .p1{pointer-events:auto;cursor:pointer}
   #uPersona .dots{position:absolute;left:45.8333%;top:94.3651%;width:8.3333%;height:2.5545%;background:#F7F9FC;pointer-events:auto;cursor:pointer}
-  #uPersona .dots i{position:absolute;top:17.647%;height:64.706%;border-radius:999px;transition:left .6s cubic-bezier(.65,0,.35,1),background-color .4s}
+  #uPersona .dots i{position:absolute;top:17.647%;height:64.706%;border-radius:999px;transition:left .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),background-color .4s}
   #uPersona .dots .d{width:13.750%;left:10.625%;background:#3B404C}
   #uPersona .dots .l{width:52.500%;left:36.875%;background:#BABEC9}
-  #uPersona.on .dots .l{left:10.625%}
-  #uPersona.on .dots .d{left:75.625%}
+  /* 클릭 시 자리 이동 없이 모양만 바뀜: 오른쪽 막대는 동그라미(진하게), 왼쪽 동그라미는 막대(연하게) */
+  #uPersona.on .dots .d{width:52.500%;left:10.625%;background:#BABEC9}
+  #uPersona.on .dots .l{width:13.750%;left:75.625%;background:#3B404C}
   #bondImg{display:block;width:100%;height:auto;aspect-ratio:1920/43535;background:#0C0C10}
   #proj #card2,#proj #card3,#proj #card5,#proj #card6{cursor:pointer}
   /* 영상의 어두운 배경을 섹션 배경에 녹임: 'lighten'은 더 밝은 쪽만 보여서, 브라우저마다 영상 색이 달라도 경계가 생기지 않음 */
