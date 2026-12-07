@@ -137,6 +137,7 @@
   #uPersona .p1{position:absolute;left:1.0417%;top:18.0316%;width:90.625%;aspect-ratio:1740/1000;overflow:hidden}
   #uPersona .p1 img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
   #uPersona .p2{position:absolute;top:18.0316%;width:90.625%;height:auto;left:92.6042%;pointer-events:auto;cursor:pointer}
+  #uPersona .p3{position:absolute;top:18.0316%;width:90.625%;height:auto;left:184.1667%;pointer-events:auto;cursor:pointer}   /* 두 번째 카드일 때 오른쪽에 살짝 보이는 박스 */
   #uPersona .p1{pointer-events:auto;cursor:pointer}
   #uPersona .dots{position:absolute;left:45.8333%;top:94.3651%;width:8.3333%;height:2.5545%;background:#F7F9FC;pointer-events:auto;cursor:pointer}
   #uPersona .dots i{position:absolute;top:17.647%;height:64.706%;border-radius:999px;transition:left .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),background-color .4s}
@@ -416,7 +417,7 @@
       <div class="uR" style="left:50.2604%;top:63.1758%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0.12s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm5.webp?v=1"></div></div>
       <div class="uR" style="left:74.4792%;top:63.1758%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0.24s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm6.webp?v=1"></div></div>
       <div id="uConcept"><img alt="DESIGN CONCEPT" decoding="async" data-src="uber-concept.webp?v=1"></div>
-      <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img alt="첫 번째 페르소나" decoding="async" data-src="uber-persona1.webp?v=2"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
+      <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img alt="첫 번째 페르소나" decoding="async" data-src="uber-persona1.svg?v=1"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"><img class="p3" alt="첫 번째 페르소나" decoding="async" data-src="uber-persona1.svg?v=1"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
     </div>
     <div class="ucut a2"><img class="uimg" alt="" decoding="async"><div class="uF" style="left:15.6250%;top:10.2317%;width:68.7500%;height:7.1429%;--d:.35s"><div class="ri"><img alt="" decoding="async" data-src="ux/logo.webp?v=1"></div></div><div class="uR" style="left:1.8229%;top:38.7645%;width:47.9167%;height:16.2355%;background:#F7F9FC;--d:0s;--ty:12%"><div class="ri"><img alt="" decoding="async" data-src="ux/ty1.webp?v=2"></div></div><div class="uR" style="left:50.2604%;top:45.6950%;width:47.9167%;height:16.2548%;background:#F7F9FC;--d:.2s;--ty:30%"><div class="ri"><img alt="" decoding="async" data-src="ux/ty2.webp?v=2"></div></div></div>
     <div id="uberApp"><img alt="UBER — UI 구성요소" decoding="async" data-src="uber-app.svg?v=2"></div>
@@ -1644,6 +1645,7 @@
     dots.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     p2.addEventListener('click', () => box.classList.add('on'));
     box.querySelector('.p1').addEventListener('click', () => box.classList.remove('on'));
+    box.querySelector('.p3').addEventListener('click', () => box.classList.remove('on'));
     // 프로젝트 골 줄: 상세 화면 스크롤 안에서 들어오면 재생, 완전히 벗어나면 다시 준비
 
   /* uber 스크롤 인터랙션: 화면에 들어오면 한 번 실행 */
