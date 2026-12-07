@@ -637,7 +637,7 @@
       const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('fill', 'transparent'); hit.setAttribute('y', BASE - 30); hit.setAttribute('height', 44);
       g.appendChild(hit); g.appendChild(t); box.appendChild(g);
       const w = t.getComputedTextLength ? t.getComputedTextLength() : FS * name.length * .62;
-      hit.setAttribute('x', x - 6); hit.setAttribute('width', w + 30);
+      hit.setAttribute('x', x - 6); hit.setAttribute('width', w + 38);
       tabs.push({ name, g, dx: x + 6 }); x += 26 + w + GAP;
     });
     const dot = document.createElementNS(NS, 'ellipse'); dot.setAttribute('fill', '#080808'); dot.setAttribute('rx', 6); dot.setAttribute('ry', 6);
@@ -654,7 +654,7 @@
       return { id, slot, x: m.a * tx + m.e, y: m.a * ty + m.f + oy };
     });
     const slots = cards0.map(c => ({ x: c.x, y: c.y }));   // 자리는 원래 1~6번 카드 위치 그대로
-    const ORDER = ['card1','card4','card2','card3','card5','card6'];   // 보여 주는 순서: 웰로 · 앰빗 / 본디 · 우버 / 펴진고딕 · 빼기
+    const ORDER = ['card1','card5','card2','card3','card4','card6'];   // 보여 주는 순서: 웰로 · 펴진고딕 / 본디 · 우버 / 앰빗 · 빼기
     const cards = ORDER.map(id => cards0.find(c => c.id === id));
     cards.forEach((c, i) => { c.slot.style.transition = 'none'; c.slot.style.transform = `translate(${(slots[i].x - c.x).toFixed(2)}px, ${(slots[i].y - c.y).toFixed(2)}px)`; requestAnimationFrame(() => requestAnimationFrame(() => { c.slot.style.transition = ''; })); });
     const ROW = 891, FULL = 3640;
