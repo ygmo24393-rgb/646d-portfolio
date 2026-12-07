@@ -141,7 +141,7 @@
   #uGoal .gr:nth-child(3) .gi{transition-delay:0.36s}
   #uGoal .gr:nth-child(3) img{top:calc(-13715 / 250 * 100%)}
   /* UBER 소개문: 다른 상세와 같은 20px (원본 18px 문장을 20/18배로 키운 것과 같은 크기·자간·줄간격) */
-  #uIntro{position:absolute;left:calc(815 / 1920 * 100%);top:calc(1556 / 15020 * 100%);width:calc(975 / 1920 * 100%);margin:0;
+  #uIntro{position:absolute;left:calc(817 / 1920 * 100%);top:calc(1556 / 15020 * 100%);width:calc(975 / 1920 * 100%);margin:0;
     font:400 calc(20 / 1920 * 100vw)/1.89 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em;color:#010101;word-break:keep-all}
   /* UBER 페르소나: 아래 점 버튼을 누르면 두 번째 페르소나 카드가 오른쪽에서 밀려 들어옴 */
   #uPersona{position:absolute;left:0;width:100%;top:calc(10435 / 15020 * 100%);height:calc(1331 / 15020 * 100%);pointer-events:none;overflow:hidden}
@@ -1650,7 +1650,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=6', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=10', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=20', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=7', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=11', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=21', bg:'#F7F9FC' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg:not([data-src])')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
@@ -1675,36 +1675,24 @@
   (() => {
     const det = document.getElementById('detail');
     const typ = document.querySelector('#wrapUber .uType'), btn = document.querySelector('#wrapUber .uBtn');
-    const rt = document.querySelector('#wrapUber .uRt'), lst = rt.querySelector('.uList'), tx = typ.querySelector('.tx');
-    const WORD = '이대역 2번 출구 앞'; let T = [], vis = new Set(), running = false;
-    const at = (ms, fn) => T.push(setTimeout(fn, ms));
-    const clearAll = () => { T.forEach(clearTimeout); T = []; };
-    const resetAll = () => { typ.classList.remove('typing','done'); tx.textContent = ''; btn.classList.remove('in'); rt.classList.remove('r','m','s'); lst.classList.remove('in'); };
-    // 한 사이클: 입력 → 버튼 활성화 → 경로 그리기 → 출발/도착 표시 → 바텀시트 → 목록 스크롤 → 시트 내려가고 처음으로 (반복)
-    const cycle = () => {
-      clearAll(); resetAll();
-      let t = 900;
-      at(t, () => typ.classList.add('typing'));
-      [...WORD].forEach((ch, i) => at(t + 140 * (i + 1), () => { tx.textContent = WORD.slice(0, i + 1); }));
-      t += 140 * WORD.length + 500;
-      at(t, () => { typ.classList.add('done'); btn.classList.add('in'); });
-      at(t += 700, () => rt.classList.add('r'));
-      at(t += 1350, () => rt.classList.add('m'));
-      at(t += 500, () => rt.classList.add('s'));
-      at(t += 900, () => lst.classList.add('in'));
-      at(t += 7000, () => { lst.classList.remove('in'); rt.classList.remove('s'); });
-      at(t += 900, () => rt.classList.remove('m','r'));
-      at(t += 600, () => { typ.classList.remove('typing','done'); tx.textContent = ''; btn.classList.remove('in'); });
-      at(t += 600, cycle);
+    const rt = document.querySelector('#wrapUber .uRt'), tx = typ.querySelector('.tx');
+    rt.classList.add('r','m','s');   // 지도·경로·바텀시트는 처음부터 보이고, 목록만 스크롤
+    const WORD = '이대역 2번 출구 앞'; let T = [];
+    const reset = () => { T.forEach(clearTimeout); T = []; typ.classList.remove('typing','done'); tx.textContent = ''; btn.classList.remove('in'); };
+    const play = () => {
+      reset();
+      T.push(setTimeout(() => {
+        typ.classList.add('typing');
+        [...WORD].forEach((ch, i) => T.push(setTimeout(() => { tx.textContent = WORD.slice(0, i + 1); }, 140 * (i + 1))));
+        T.push(setTimeout(() => { typ.classList.add('done'); btn.classList.add('in'); }, 140 * WORD.length + 500));
+      }, 900));
     };
-    const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .5) e.target.classList.add('in'); else if (!e.isIntersecting) e.target.classList.remove('in'); }), { root: det, threshold: [0, .5] });
-    document.querySelectorAll('#wrapUber .uWx').forEach(e => io3.observe(e));
-    const io2 = new IntersectionObserver(es => {
-      es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .4) vis.add(e.target); else if (!e.isIntersecting) vis.delete(e.target); });
-      if (vis.size && !running){ running = true; cycle(); }
-      else if (!vis.size && running){ running = false; clearAll(); resetAll(); }
-    }, { root: det, threshold: [0, .4] });
-    io2.observe(typ); io2.observe(rt);
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const t = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= .5){ if (!t.classList.contains('in')){ t.classList.add('in'); if (t === typ) play(); } }
+      else if (!e.isIntersecting){ t.classList.remove('in'); if (t === typ) reset(); }
+    }), { root: det, threshold: [0, .5] });
+    document.querySelectorAll('#wrapUber .uWx, #wrapUber .uList, #wrapUber .uType').forEach(e => io.observe(e));
   })();
     const goal = document.getElementById('uGoal'), scroller = document.getElementById('detail');
     new IntersectionObserver(es => es.forEach(e => {
@@ -1719,7 +1707,7 @@
   let pyLoaded = null, pyItems = [];
   function loadPy(){
     if (pyLoaded) return pyLoaded;
-    pyLoaded = fetch('pyeojin-g2.svg?v=13').then(r => r.text()).then(txt => {
+    pyLoaded = fetch('pyeojin-g2.svg?v=14').then(r => r.text()).then(txt => {
       pySvg.innerHTML = txt;
       const svg = pySvg.querySelector('svg'); svg.removeAttribute('width'); svg.removeAttribute('height');
       if (wrapPy.hidden) window.__pyPending = () => setupPy(svg); else setupPy(svg);
@@ -1869,9 +1857,9 @@
       tag.setAttribute('style', 'font-family:"Asta Sans",sans-serif;transition:opacity .4s ease;pointer-events:none');
       tag.textContent = '— 프리텐다드'; root.appendChild(tag);
       gPy.n.style.transition = 'fill .5s ease';
-      const h = hitRect(py.b);
-      h.addEventListener('pointerenter', () => { ov.style.strokeDashoffset = 0; ov.setAttribute('fill-opacity', .1); tag.setAttribute('opacity', 1); gPy.n.style.fill = '#E4E4E4'; });
-      h.addEventListener('pointerleave', () => { ov.style.strokeDashoffset = len; ov.setAttribute('fill-opacity', 0); tag.setAttribute('opacity', 0); gPy.n.style.fill = ''; });
+      const on = () => { ov.style.strokeDashoffset = 0; ov.setAttribute('fill-opacity', .1); tag.setAttribute('opacity', 1); gPy.n.style.fill = '#E4E4E4'; };
+      const off = () => { ov.style.strokeDashoffset = len; ov.setAttribute('fill-opacity', 0); tag.setAttribute('opacity', 0); gPy.n.style.fill = ''; };
+      [py, pre].forEach(c => { const h = hitRect(c.b); h.addEventListener('pointerenter', on); h.addEventListener('pointerleave', off); });   // 두 카드 어느 쪽에 올려도 동작
     });
 
     // 2) ANATOMY(ㅁ · ㄹ · ㅎ): 카드에 마우스를 올리면 자소가 보라색으로 물들며 살짝 커짐
