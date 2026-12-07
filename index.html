@@ -81,6 +81,17 @@
   /* UBER 프로젝트 골: 화면에 들어오면 /01 → /02 → /03 줄이 차례로 아래에서 올라옴 */
   #uConcept{position:absolute;left:0;width:100%;top:calc(13976 / 15020 * 100%);height:calc(1044 / 15020 * 100%);background:#F7F9FC;pointer-events:none}
   #uConcept img{position:absolute;left:0;top:calc(42 / 1044 * 100%);width:100%;height:auto;aspect-ratio:1920/1002;display:block}   /* (10) DESIGN CONCEPT 교체 */
+  /* 스크롤 인터랙션 (영상 참고): 막대 채우기 / 아래에서 올라오기 / 색 바뀌기 */
+  #wrapUber .uBar{position:absolute;display:block;background:#0C0D0F;border-radius:999px;transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0s);pointer-events:none}
+  #wrapUber .uBar.in{transform:none}
+  #wrapUber .uR{position:absolute;overflow:hidden;pointer-events:none}
+  #wrapUber .uR .ri{position:absolute;inset:0;transform:translate3d(0,var(--ty,30%),0);opacity:0;transition:transform 1.2s cubic-bezier(.16,.7,.2,1) var(--d,0s),opacity .9s ease var(--d,0s)}
+  #wrapUber .uR.nf .ri{opacity:1}
+  #wrapUber .uR.in .ri{transform:none;opacity:1}
+  #wrapUber .uF{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.2s ease var(--d,0s)}
+  #wrapUber .uF.in{opacity:1}
+  #wrapUber .uR img,#wrapUber .uF img{display:block;width:100%;height:100%}
+  #wrapUber .uF .ri{position:absolute;inset:0}
   #uGoal{position:absolute;left:0;width:100%;top:calc(13190 / 15020 * 100%);height:calc(781 / 15020 * 100%);pointer-events:none}
   #uGoal .gr{position:absolute;left:0;width:100%;height:calc(250 / 781 * 100%);overflow:hidden;background:#F7F9FC}
   #uGoal .gi{position:absolute;inset:0;overflow:hidden;transform:translateY(70%);opacity:0;transition:transform 1s cubic-bezier(.16,.7,.2,1),opacity .8s ease}
@@ -377,12 +388,23 @@
       <img id="uPhones" src="hero/uber-phones.webp?v=1" alt="" decoding="async">
       <p id="uIntro">이동 과정에서 사용자가 겪는 혼란을 줄이고, 더 명확하고 편리한 호출 경험을 제공하기 위해 Uber 택시 앱을 리디자인했습니다. 목적지 설정부터 호출과 배차, 이동 경로 확인, 결제까지 이어지는 전체 흐름을 살펴보고, 각 단계에서 필요한 정보를 쉽게 파악할 수 있도록 화면과 인터랙션을 설계했습니다.</p>
       <div id="uGoal"><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div><div class="gr"><div class="gi"><img class="uimg1" alt="" decoding="async"></div></div></div>
+      <i class="uBar" style="left:41.6146%;top:34.8935%;width:29.4271%;height:0.2130%;--d:.1s"></i>
+      <i class="uBar" style="left:41.6146%;top:35.4794%;width:6.5625%;height:0.2130%;--d:.25s"></i>
+      <div class="uR nf" style="left:5.2083%;top:42.8762%;width:25.2604%;height:3.6751%;background:#F5F7FB;--d:0s;--ty:60%"><div class="ri"><img alt="" decoding="async" data-src="ux/pa1.webp?v=1"></div></div>
+      <div class="uR nf" style="left:69.2708%;top:42.8762%;width:25.7812%;height:3.6751%;background:#F5F7FB;--d:0.15s;--ty:60%"><div class="ri"><img alt="" decoding="async" data-src="ux/pa2.webp?v=1"></div></div>
+      <div class="uR nf" style="left:36.4583%;top:47.1704%;width:26.8229%;height:3.4554%;background:#F5F7FB;--d:0s;--ty:60%"><div class="ri"><img alt="" decoding="async" data-src="ux/pa3.webp?v=1"></div></div>
+      <div class="uR" style="left:1.8229%;top:58.4221%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm1.webp?v=1"></div></div>
+      <div class="uR" style="left:26.0417%;top:60.7989%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm2.webp?v=1"></div></div>
+      <div class="uR" style="left:50.2604%;top:60.7923%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0.12s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm3.webp?v=1"></div></div>
+      <div class="uR" style="left:1.8229%;top:63.1758%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm4.webp?v=1"></div></div>
+      <div class="uR" style="left:50.2604%;top:63.1758%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0.12s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm5.webp?v=1"></div></div>
+      <div class="uR" style="left:74.4792%;top:63.1758%;width:23.6979%;height:2.1771%;background:#F7F9FC;--d:0.24s;--ty:28%"><div class="ri"><img alt="" decoding="async" data-src="ux/bm6.webp?v=1"></div></div>
       <div id="uConcept"><img alt="DESIGN CONCEPT" decoding="async" data-src="uber-concept.webp?v=1"></div>
       <div id="uPersona"><div class="cover"></div><div class="track"><div class="p1"><img alt="첫 번째 페르소나" decoding="async" data-src="uber-persona1.webp?v=2"></div><img class="p2" alt="두 번째 페르소나" decoding="async" data-src="uber-persona2.svg"></div><div class="dots" role="button" tabindex="0" aria-label="다음 페르소나 보기"><i class="l"></i><i class="d"></i></div></div>
     </div>
-    <div class="ucut a2"><img class="uimg" alt="" decoding="async"></div>
+    <div class="ucut a2"><img class="uimg" alt="" decoding="async"><div class="uF" style="left:15.6250%;top:10.2317%;width:68.7500%;height:7.1429%;--d:.35s"><div class="ri"><img alt="" decoding="async" data-src="ux/logo.webp?v=1"></div></div><div class="uR" style="left:1.8229%;top:38.7645%;width:47.9167%;height:16.2355%;background:#F7F9FC;--d:0s;--ty:12%"><div class="ri"><img alt="" decoding="async" data-src="ux/ty1.webp?v=1"></div></div><div class="uR" style="left:50.2604%;top:45.6950%;width:47.9167%;height:16.2548%;background:#F7F9FC;--d:.2s;--ty:30%"><div class="ri"><img alt="" decoding="async" data-src="ux/ty2.webp?v=1"></div></div></div>
     <div id="uberApp"><img alt="UBER — UI 구성요소" decoding="async" data-src="uber-app.svg?v=2"></div>
-    <div class="ucut b"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t0.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t1.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t2.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t3.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t4.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t5.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t6.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t7.webp?v=2" style="aspect-ratio:1920/919"></div>
+    <div class="ucut b"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t0.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t1.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t2.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t3.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t4.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t5.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t6.webp?v=2" style="aspect-ratio:1920/1000"><img class="ut" alt="" decoding="async" loading="lazy" data-src="uber-b/t7.webp?v=2" style="aspect-ratio:1920/919"><div class="uR nf" style="left:61.9792%;top:37.9972%;width:24.4792%;height:13.4613%;background:#F7F9FC;--d:0s;--ty:55%"><div class="ri"><img alt="" decoding="async" data-src="ux/s3.webp?v=1"></div></div><div class="uF" style="left:16.1979%;top:42.5180%;width:19.0625%;height:0.7577%;--d:.9s"><div class="ri"><img alt="" decoding="async" data-src="ux/btn.webp?v=1"></div></div><div class="uR nf" style="left:57.8125%;top:61.6618%;width:25.0000%;height:15.1029%;background:#F7F9FC;--d:0s;--ty:55%"><div class="ri"><img alt="" decoding="async" data-src="ux/s4.webp?v=1"></div></div><div class="uR nf" style="left:11.9792%;top:83.3817%;width:35.6771%;height:10.6958%;background:#196EFF;--d:0s;--ty:55%"><div class="ri"><img alt="" decoding="async" data-src="ux/s5.webp?v=1"></div></div></div>
   </div>
   <div class="dwrap" id="wrapBond" hidden>
     <img id="bondImg" alt="BON-D — 프로젝트 상세" decoding="async">
@@ -1607,6 +1629,14 @@
     p2.addEventListener('click', () => box.classList.add('on'));
     box.querySelector('.p1').addEventListener('click', () => box.classList.remove('on'));
     // 프로젝트 골 줄: 상세 화면 스크롤 안에서 들어오면 재생, 완전히 벗어나면 다시 준비
+
+  /* uber 스크롤 인터랙션: 화면에 들어오면 한 번 실행 */
+  (() => {
+    const els = document.querySelectorAll('#wrapUber .uBar, #wrapUber .uR, #wrapUber .uF');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .25) e.target.classList.add('in'); else if (!e.isIntersecting) e.target.classList.remove('in'); }), { root: document.getElementById('detail'), threshold: [0, .25] });
+    els.forEach(e => io.observe(e));
+  })();
     const goal = document.getElementById('uGoal'), scroller = document.getElementById('detail');
     new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting && e.intersectionRatio > .35) goal.classList.add('in');
