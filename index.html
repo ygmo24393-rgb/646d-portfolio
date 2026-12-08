@@ -524,6 +524,7 @@
     return { inner, t };
   }
 
+  const ODO_INK = {0:[0.0333,0.5867],1:[0.0333,0.2867],2:[0.0333,0.5267],3:[0.0333,0.5533],4:[0.0333,0.5667],5:[0.0433,0.5367],6:[0.0333,0.5500],7:[0.0200,0.4633],8:[0.0333,0.5533],9:[0.0333,0.5500]};   // Creato Display 숫자 잉크 좌우 (글자 크기 1 기준)
   /* 오도미터 : 자릿수마다 0~9 띠가 굴러감 */
   function odometer(defs, parent, { pens, y, size, stroke = 0, extra = [] }){
     const H = size, strips = [], wraps = [];
@@ -537,6 +538,12 @@
       const glyphs = extra[k] ? [extra[k]] : [0,1,2,3,4,5,6,7,8,9,0];
       glyphs.forEach((g, n) => {
         const t = el('text', {x, y:y + n * H, 'font-size':size}, strip);
+        /* 숫자 폭이 제각각(Creato는 고정폭 숫자가 없음)이라 칸 가운데에 놓고, 칸보다 넓은 숫자(0·4)는 살짝 좁혀 옆 숫자와 붙지 않게 */
+        if (!extra[k] && ODO_INK[g]){
+          const [l, r] = ODO_INK[g], iw = (r - l) * size + stroke, cx = x + w / 2, sx = Math.min(1, (w - 16) / iw);
+          t.setAttribute('x', (cx - (l + r) / 2 * size).toFixed(2));
+          if (sx < 1) t.setAttribute('transform', `translate(${cx.toFixed(2)} 0) scale(${sx.toFixed(4)} 1) translate(${(-cx).toFixed(2)} 0)`);
+        }
         if (stroke) { t.setAttribute('stroke', 'currentColor'); t.setAttribute('stroke-width', stroke); t.setAttribute('paint-order', 'stroke'); }
         t.textContent = g;
       });
