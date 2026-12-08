@@ -61,6 +61,15 @@
   #detail .dwrap[hidden]{display:none}
   #wrapWello{height:100vh;height:100dvh}
   #welloFrame{display:block;width:100%;height:100%;border:0;background:#fff}
+  #wrapWello{position:relative}
+  #welLock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;margin:0}
+  #welLock[hidden]{display:none}
+  #welLock .wl-t{margin:0;font:400 56px/1 "Creato Display",sans-serif;letter-spacing:-.02em;color:#080808}
+  #welLock .wl-s{margin:0 0 18px;font:400 15px/1.4 "Pretendard Variable",Pretendard,sans-serif;color:#8A8A8A}
+  #welPw{width:200px;padding:12px 0;border:0;border-bottom:1.5px solid #080808;outline:0;background:none;text-align:center;font:400 28px/1 "Creato Display",sans-serif;letter-spacing:.5em;text-indent:.5em;color:#080808}
+  #welLock .wl-e{margin:0;min-height:18px;font:400 13px/1.4 "Pretendard Variable",Pretendard,sans-serif;color:#E0483E}
+  #welLock.shake{animation:wlShake .4s}
+  @keyframes wlShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
   #detail.solo{overflow:hidden}
   #detail.solo .dfoot{display:none}
   #ppgHero{display:block;width:100%;height:auto;aspect-ratio:1920/1701;background:#fff}
@@ -213,7 +222,7 @@
   #ftabs .tab:focus-visible text{text-decoration:underline}
   #ftabs .tab text{fill:#B8B8B8;transition:fill .25s ease}
   #ftabs .tab:hover text,#ftabs .tab.on text{fill:#080808}
-  #proj .slot{transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+  #proj .slot{transition:opacity .45s ease}
   #proj .slot.off{opacity:0;pointer-events:none}
   #proj .row path{transition:opacity .35s ease}
   #proj .rows:hover .row path{opacity:.35}
@@ -454,7 +463,9 @@
            style="left:0;top:calc(16420/43385*100%);width:100%;height:calc(1048/43385*100%)"></video>
   </div>
   <!-- WELLO: 웰로 사이트(wello/, 원본 저장소 그대로 복사)를 인터랙션째로 띄움 -->
-  <div class="dwrap" id="wrapWello" hidden><iframe id="welloFrame" title="Wello" allow="autoplay; fullscreen"></iframe></div>
+  <div class="dwrap" id="wrapWello" hidden><iframe id="welloFrame" title="Wello" allow="autoplay; fullscreen"></iframe>
+    <form id="welLock" autocomplete="off"><p class="wl-t">wello</p><p class="wl-s">비밀번호를 입력해 주세요</p>
+      <input id="welPw" type="password" inputmode="numeric" maxlength="4" aria-label="비밀번호" autocomplete="off"><p class="wl-e" id="welErr"></p></form></div>
   <footer class="dfoot" id="dfoot"><svg viewBox="0 0 1920 710" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
 <path transform="translate(-9.140 0)" d="M680.18 111.78C680.18 113.6 679.3 114.82 677.64 115.3C679.18 115.66 679.98 116.72 679.98 118.28V120.56C679.98 121.16 680.06 121.66 680.18 122H678.08C677.9 121.62 677.76 121.18 677.76 120.56V118.36C677.76 116.54 676.62 116.06 675.1 116.06H671.36V122H669.14V107.76H675.62C678.56 107.76 680.18 109.3 680.18 111.78ZM677.96 111.92C677.96 110.44 677.2 109.44 675.38 109.44H671.36V114.38H675.38C677.2 114.38 677.96 113.4 677.96 111.92ZM691.608 122H681.528V107.76H691.608V109.58H683.748V113.88H690.968V115.6H683.748V120.18H691.608V122ZM699.144 122.2C694.644 122.2 692.224 119.22 692.224 114.88C692.224 110.54 694.644 107.56 699.144 107.56C703.024 107.56 705.544 109.88 705.544 112.84H703.464C703.204 110.86 701.804 109.38 699.144 109.38C696.044 109.38 694.444 111.36 694.444 114.88C694.444 118.4 696.044 120.38 699.144 120.38C701.764 120.38 703.204 118.98 703.464 116.8H705.544C705.544 119.82 703.104 122.2 699.144 122.2ZM716.756 122H706.676V107.76H716.756V109.58H708.896V113.88H716.116V115.6H708.896V120.18H716.756V122ZM729.792 122H727.372L720.032 110.88V122H717.912V107.76H720.332L727.672 118.88V107.76H729.792V122ZM737.312 122H735.092V109.58H730.672V107.76H741.752V109.58H737.312V122Z" fill="currentColor"/>
@@ -667,7 +678,16 @@
     const slots = cards0.map(c => ({ x: c.x, y: c.y }));   // 자리는 원래 1~6번 카드 위치 그대로
     const ORDER = ['card1','card5','card2','card3','card4','card6'];   // 보여 주는 순서: 웰로 · 펴진고딕 / 본디 · 우버 / 앰빗 · 빼기
     const cards = ORDER.map(id => cards0.find(c => c.id === id));
-    cards.forEach((c, i) => { c.slot.style.transition = 'none'; c.slot.style.transform = `translate(${(slots[i].x - c.x).toFixed(2)}px, ${(slots[i].y - c.y).toFixed(2)}px)`; requestAnimationFrame(() => requestAnimationFrame(() => { c.slot.style.transition = ''; })); });
+    /* 자리 이동은 SVG transform 속성 + JS 보간으로 (사파리에서 CSS px 이동이 SVG 좌표와 어긋나는 문제 방지) */
+    const EZ = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const place = (c, x, y) => { c.tx = x; c.ty = y; c.slot.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`); };
+    const moveTo = (c, x, y, D = 750) => {
+      const x0 = c.tx, y0 = c.ty, t0 = performance.now(), my = c.mv = (c.mv || 0) + 1;
+      if (Math.abs(x - x0) < .01 && Math.abs(y - y0) < .01) return place(c, x, y);
+      const f = n => { if (my !== c.mv) return; const t = Math.min(1, (n - t0) / D), e = EZ(t); place(c, x0 + (x - x0) * e, y0 + (y - y0) * e); if (t < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    };
+    cards.forEach((c, i) => place(c, slots[i].x - c.x, slots[i].y - c.y));
     const ROW = 891, FULL = 3640;
     let cur = 0, anim = 0, hT = 0;
     const hop = (from, to) => {
@@ -695,7 +715,7 @@
         c.slot.classList.remove('off');
         // 아직 화면에 나타나는 효과를 못 받은 카드는 바로 보이게 (안 그러면 투명한 채로 남음)
         const cg = $(c.id); if (cg.style.opacity !== '1'){ cg.style.opacity = 1; cg.removeAttribute('transform'); cg._rv = true; }
-        c.slot.style.transform = `translate(${(slots[i].x - c.x).toFixed(2)}px, ${(slots[i].y - c.y).toFixed(2)}px)`;
+        moveTo(c, slots[i].x - c.x, slots[i].y - c.y);
       });
       const h = FULL - (3 - Math.ceil(show.length / 2)) * ROW;
       clearTimeout(hT);
@@ -3216,7 +3236,25 @@
     detail.style.background = d.bg;
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : (d.hash === 'bbegi' || d.hash === 'uber') ? '#FFFFFF' : '#151515'; ft.style.color = (d.hash === 'bbegi' || d.hash === 'uber') ? '#000' : '';   // 페이지 끝 배경색
     if (d.img){ if (!bondImg.getAttribute('src')) bondImg.setAttribute('src', d.src); bondReset(); requestAnimationFrame(fitBondHero); setTimeout(bondCheck, 450); setTimeout(bondGridFix, 60); setTimeout(bondGridFix, 1200); }
-    else if (d.hash === 'wello'){ const fr = document.getElementById('welloFrame'); if (!fr.getAttribute('src')) fr.setAttribute('src', d.src); }
+    else if (d.hash === 'wello'){
+      /* 웰로는 비밀번호(3341)를 맞춰야 열림. 한 번 맞추면 창을 닫기 전까지 유지 */
+      const fr = document.getElementById('welloFrame'), lk = document.getElementById('welLock'), pw = document.getElementById('welPw'), er = document.getElementById('welErr');
+      const load = () => { lk.hidden = true; if (!fr.getAttribute('src')) fr.setAttribute('src', d.src); };
+      let ok = false; try { ok = sessionStorage.getItem('welOk') === '1'; } catch (e) {}
+      if (ok) load();
+      else {
+        lk.hidden = false; pw.value = ''; er.textContent = ''; setTimeout(() => pw.focus(), 300);
+        if (!lk._b){ lk._b = true;
+          const check = () => {
+            if (pw.value.length < 4) return;
+            if (pw.value === '3341'){ try { sessionStorage.setItem('welOk', '1'); } catch (e) {} load(); }
+            else { er.textContent = '비밀번호가 맞지 않아요'; lk.classList.remove('shake'); void lk.offsetWidth; lk.classList.add('shake'); pw.value = ''; }
+          };
+          pw.addEventListener('input', () => { pw.value = pw.value.replace(/\D/g, ''); er.textContent = ''; check(); });
+          lk.addEventListener('submit', e => { e.preventDefault(); check(); });
+        }
+      }
+    }
     else if (d.hash === 'bbegi'){ /* 새 시안 이미지(bbegi/p0~p4)는 HTML에 바로 들어 있음 */ }
     else if (d.hash === 'uber'){ [...uberImgs, ...wrapUber.querySelectorAll('.uimg1')].forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
     else if (d.hash === 'pyeojin'){ if (window.__pyPending){ const f = window.__pyPending; window.__pyPending = null; f(); } pyReset(); loadPy(); requestAnimationFrame(fitPy); setTimeout(pyCheck, 450); }
