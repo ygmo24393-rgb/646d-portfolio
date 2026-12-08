@@ -59,6 +59,10 @@
   .dfoot .dmail::after{content:"";position:absolute;left:0;right:0;top:93%;height:clamp(1px,.2vw,4px);background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s ease-out}
   @media (hover:hover){.dfoot .dmail:hover::after{transform:scaleX(1)}}
   #detail .dwrap[hidden]{display:none}
+  #wrapWello{height:100vh;height:100dvh}
+  #welloFrame{display:block;width:100%;height:100%;border:0;background:#fff}
+  #detail.solo{overflow:hidden}
+  #detail.solo .dfoot{display:none}
   #ppgHero{display:block;width:100%;height:auto;aspect-ratio:1920/1701;background:#fff}
   /* 빼기 소개글: 다른 상세와 같은 20px 본문 (원래 이미지 속 글은 18px이라 지우고 글자로 올림) */
   #ppgTop{position:relative}
@@ -449,6 +453,8 @@
     <video id="bondVideo" class="bvid" src="bond-logo.mp4" poster="bond-logo-poster.jpg" muted playsinline preload="metadata" loop
            style="left:0;top:calc(16420/43385*100%);width:100%;height:calc(1048/43385*100%)"></video>
   </div>
+  <!-- WELLO: 웰로 사이트(wello/, 원본 저장소 그대로 복사)를 인터랙션째로 띄움 -->
+  <div class="dwrap" id="wrapWello" hidden><iframe id="welloFrame" title="Wello" allow="autoplay; fullscreen"></iframe></div>
   <footer class="dfoot" id="dfoot"><svg viewBox="0 0 1920 710" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 
 <path transform="translate(-9.140 0)" d="M680.18 111.78C680.18 113.6 679.3 114.82 677.64 115.3C679.18 115.66 679.98 116.72 679.98 118.28V120.56C679.98 121.16 680.06 121.66 680.18 122H678.08C677.9 121.62 677.76 121.18 677.76 120.56V118.36C677.76 116.54 676.62 116.06 675.1 116.06H671.36V122H669.14V107.76H675.62C678.56 107.76 680.18 109.3 680.18 111.78ZM677.96 111.92C677.96 110.44 677.2 109.44 675.38 109.44H671.36V114.38H675.38C677.2 114.38 677.96 113.4 677.96 111.92ZM691.608 122H681.528V107.76H691.608V109.58H683.748V113.88H690.968V115.6H683.748V120.18H691.608V122ZM699.144 122.2C694.644 122.2 692.224 119.22 692.224 114.88C692.224 110.54 694.644 107.56 699.144 107.56C703.024 107.56 705.544 109.88 705.544 112.84H703.464C703.204 110.86 701.804 109.38 699.144 109.38C696.044 109.38 694.444 111.36 694.444 114.88C694.444 118.4 696.044 120.38 699.144 120.38C701.764 120.38 703.204 118.98 703.464 116.8H705.544C705.544 119.82 703.104 122.2 699.144 122.2ZM716.756 122H706.676V107.76H716.756V109.58H708.896V113.88H716.116V115.6H708.896V120.18H716.756V122ZM729.792 122H727.372L720.032 110.88V122H717.912V107.76H720.332L727.672 118.88V107.76H729.792V122ZM737.312 122H735.092V109.58H730.672V107.76H741.752V109.58H737.312V122Z" fill="currentColor"/>
@@ -1655,8 +1661,9 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=7', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=11', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=22', bg:'#F7F9FC' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=7', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=11', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=22', bg:'#F7F9FC' }, 1: { hash:'wello', src:'wello/?v=f6b7e27', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
+  const wrapWello = document.getElementById('wrapWello');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg:not([data-src])')];
   {   // UBER 페르소나 넘기기: 점 버튼 또는 오른쪽에 살짝 보이는 카드를 누르면 전환
     const box = document.getElementById('uPersona'), dots = box.querySelector('.dots'), p2 = box.querySelector('.p2');
@@ -3205,10 +3212,11 @@
     const d = Object.values(DETAILS).find(x => x.hash === key); if (!d) return;
     detailClose.classList.toggle('amb', ['ambit','bond','pyeojin','uber','bbegi'].includes(d.hash));
     detailClose.classList.toggle('wh', ['bond','uber'].includes(d.hash));   // 첫 사진 안 왼쪽 위 (세 상세 공통)
-    wrapAmbit.hidden = d.hash !== 'ambit'; wrapBond.hidden = d.hash !== 'bond'; wrapPy.hidden = d.hash !== 'pyeojin'; wrapPpg.hidden = d.hash !== 'bbegi'; wrapUber.hidden = d.hash !== 'uber';
+    wrapAmbit.hidden = d.hash !== 'ambit'; wrapBond.hidden = d.hash !== 'bond'; wrapPy.hidden = d.hash !== 'pyeojin'; wrapPpg.hidden = d.hash !== 'bbegi'; wrapUber.hidden = d.hash !== 'uber'; wrapWello.hidden = d.hash !== 'wello'; detail.classList.toggle('solo', d.hash === 'wello');
     detail.style.background = d.bg;
     const ft = document.getElementById('dfoot'); ft.style.background = d.hash === 'bond' ? '#0C0C10' : (d.hash === 'bbegi' || d.hash === 'uber') ? '#FFFFFF' : '#151515'; ft.style.color = (d.hash === 'bbegi' || d.hash === 'uber') ? '#000' : '';   // 페이지 끝 배경색
     if (d.img){ if (!bondImg.getAttribute('src')) bondImg.setAttribute('src', d.src); bondReset(); requestAnimationFrame(fitBondHero); setTimeout(bondCheck, 450); setTimeout(bondGridFix, 60); setTimeout(bondGridFix, 1200); }
+    else if (d.hash === 'wello'){ const fr = document.getElementById('welloFrame'); if (!fr.getAttribute('src')) fr.setAttribute('src', d.src); }
     else if (d.hash === 'bbegi'){ /* 새 시안 이미지(bbegi/p0~p4)는 HTML에 바로 들어 있음 */ }
     else if (d.hash === 'uber'){ [...uberImgs, ...wrapUber.querySelectorAll('.uimg1')].forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', d.src); }); wrapUber.querySelectorAll('img[data-src]').forEach(im => { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }); }
     else if (d.hash === 'pyeojin'){ if (window.__pyPending){ const f = window.__pyPending; window.__pyPending = null; f(); } pyReset(); loadPy(); requestAnimationFrame(fitPy); setTimeout(pyCheck, 450); }
@@ -3216,7 +3224,7 @@
     lastScroll = scrollY;
     detail.scrollTop = 0;
     detail.classList.add('open'); detail.setAttribute('aria-hidden', 'false');
-    playEntry({ ambit: wrapAmbit, bond: wrapBond, pyeojin: wrapPy, bbegi: wrapPpg, uber: wrapUber }[d.hash], veils[d.hash] || document.createElement('div'));
+    playEntry({ ambit: wrapAmbit, bond: wrapBond, pyeojin: wrapPy, bbegi: wrapPpg, uber: wrapUber, wello: wrapWello }[d.hash], veils[d.hash] || document.createElement('div'));
     detailClose.classList.add('on','top'); 
     document.body.classList.add('lock');
   }
@@ -3235,6 +3243,7 @@
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && detail.classList.contains('open')) detailClose.click(); });
   const goDetail = n => { openedHere = true; location.hash = DETAILS[n].hash; };
+  const c1 = document.getElementById('card1'); if (c1) c1.addEventListener('click', () => goDetail(1));
   const c4 = document.getElementById('card4'); if (c4) c4.addEventListener('click', () => goDetail(4));
   const c2 = document.getElementById('card2'); if (c2) c2.addEventListener('click', () => goDetail(2));
   const c5 = document.getElementById('card5'); if (c5) c5.addEventListener('click', () => goDetail(5));
