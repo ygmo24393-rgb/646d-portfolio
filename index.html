@@ -1661,7 +1661,7 @@
     detail.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; check(); heroParallax(); drift(); }); }, { passive:true });
     heroParallax(); check(); drift();
   }
-  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=7', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=11', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=22', bg:'#F7F9FC' }, 1: { hash:'wello', src:'wello/?v=3', bg:'#FFFFFF' } };
+  const DETAILS = { 4: { hash:'ambit', src:'ambit-v4.svg?v=7', bg:'#151515' }, 2: { hash:'bond', src:'bond-g.svg?v=11', bg:'#0C0C10', img:true }, 5: { hash:'pyeojin', src:'pyeojin.svg', bg:'#FAFAFA' }, 6: { hash:'bbegi', src:'ppaegi.svg?v=2', bg:'#FFFFFF' }, 3: { hash:'uber', src:'uber.svg?v=22', bg:'#F7F9FC' }, 1: { hash:'wello', src:'wello/?v=4', bg:'#FFFFFF' } };
   const wrapPpg = document.getElementById('wrapPpg'), ppgImg = document.getElementById('ppgImg');
   const wrapWello = document.getElementById('wrapWello');
   const wrapUber = document.getElementById('wrapUber'), uberImgs = [...wrapUber.querySelectorAll('.uimg:not([data-src])')];
